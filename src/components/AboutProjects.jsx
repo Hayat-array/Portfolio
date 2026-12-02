@@ -23,6 +23,51 @@ export function AboutProjects() {
                 </div>
 
                 <div className="space-y-32">
+                    {/* Featured Project: RTX Computer Dubai */}
+                    <div className="flex flex-col lg:flex-row-reverse items-stretch gap-12 group perspective-1000">
+                        <div className="flex-1 space-y-8 flex flex-col justify-center">
+                            <div className="p-10 rounded-3xl bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-2xl transition-all duration-700 group-hover:bg-white/[0.07] group-hover:border-amber-400/40 h-full flex flex-col justify-center relative overflow-hidden group/text">
+                                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-400/60 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+
+                                <span className="text-xs font-bold tracking-[0.3em] text-amber-400/70 uppercase mb-2">Enterprise UAE E-Commerce</span>
+                                <h3 className="text-4xl font-black text-white mb-6 tracking-tight group-hover:text-amber-400 transition-colors duration-500">
+                                    RTX Computer <span className="text-amber-400/80">Dubai</span>
+                                </h3>
+
+                                <div className="space-y-6">
+                                    <p className="text-lg leading-relaxed text-slate-300 font-light">
+                                        An enterprise-grade omni-channel retail platform built with <span className="text-white font-medium">Next.js 15, React 19 & MongoDB</span> for Dubai&apos;s flagship laptop showroom. Engineered with a <span className="text-amber-400/90 italic">Zero-Trust Price & Order Engine</span> that validates authoritative costs, campaigns, and UAE shipping server-side.
+                                    </p>
+                                    <p className="text-lg leading-relaxed text-slate-400 font-light">
+                                        Features <span className="text-amber-400">Live SSE + Leaflet Radar Tracking</span> across all 7 Emirates, a frosted-glass AI Concierge, automated WhatsApp order dispatches, and a full Admin Command Center.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="flex-1 relative">
+                            <div className="absolute -inset-10 bg-amber-500/25 rounded-[60px] blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -z-10 animate-pulse" />
+
+                            <div className="relative h-full rounded-3xl overflow-hidden border-2 border-white/10 transition-all duration-700 group-hover:scale-[1.05] group-hover:-rotate-y-12 group-hover:rotate-x-2 group-hover:border-amber-400/60 shadow-[0_0_80px_-20px_rgba(251,191,36,0.35)] aspect-[16/10] lg:aspect-auto">
+                                <Image
+                                    src="/projects/rtx_computers_hero.jpg"
+                                    alt="RTX Computer Dubai E-Commerce Platform"
+                                    fill
+                                    className="object-cover contrast-[1.1] brightness-[1.05]"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-amber-400/10 to-transparent h-1/2 w-full -top-1/2 group-hover:animate-scan z-10" />
+                                <div className="absolute inset-x-0 top-0 h-[200%] w-[150%] bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-[150%] -translate-y-[50%] group-hover:translate-x-[150%] transition-transform duration-1500 ease-in-out z-20" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#030014] via-transparent to-transparent opacity-90" />
+
+                                <div className="absolute bottom-6 left-6 right-6">
+                                    <div className="bg-black/60 backdrop-blur-xl border border-white/10 p-4 rounded-2xl opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-700">
+                                        <p className="text-[10px] font-bold tracking-[0.2em] text-amber-400 uppercase mb-1">Architecture</p>
+                                        <p className="text-sm text-white font-medium">Zero-Trust Pricing, SSE Radar & Edge Auth</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     {/* Project 1: Bank Management System */}
                     <div className="flex flex-col lg:flex-row items-stretch gap-12 group perspective-1000">
                         <div className="flex-1 space-y-8 order-2 lg:order-1 flex flex-col justify-center">
