@@ -83,6 +83,20 @@ export const DEFAULT_PROJECTS = [
     aiHint: 'Enterprise UAE laptop e-commerce platform with live radar order tracking, AI concierge, and admin command center',
   },
   {
+    id: 'datapilot-ai',
+    title: 'DataPilot AI — Autonomous Data Analysis',
+    description:
+      'Production-grade autonomous data analysis platform built with Flask, Multi-Agent AI (Planner, Coder, Validator), FAISS RAG, MongoDB, Redis, and Celery. Features sandboxed Python code execution, automated plot/CSV/Excel generation, and multi-format PDF/HTML/Markdown/JSON reporting.',
+    image: '/projects/datapilot_ai_hero.jpg',
+    images: ['/projects/datapilot_ai_hero.jpg'],
+    tags: ['Python', 'Flask', 'Multi-Agent AI', 'FAISS RAG', 'MongoDB', 'Redis', 'Celery', 'Docker'],
+    category: 'AI / Python',
+    githubUrl: 'https://github.com/Hayat-array/DataPilot-AI',
+    liveUrl: '',
+    link: 'https://github.com/Hayat-array/DataPilot-AI',
+    aiHint: 'Autonomous data analysis platform with Planner/Coder/Validator agents, FAISS RAG, and sandboxed Python execution',
+  },
+  {
     id: 'al-mukammal-ecommerce',
     title: 'Al Mukammal - E-Commerce Platform',
     description:
