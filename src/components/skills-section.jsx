@@ -294,7 +294,7 @@ const iconMap = {
   )
 };
 
-const skillsList = [
+export const skillsList = [
   { name: 'HTML', icon: 'html' },
   { name: 'CSS', icon: 'css' },
   { name: 'JavaScript', icon: 'javascript' },
@@ -349,7 +349,8 @@ const skillsList = [
   { name: 'Google Colab', icon: 'google colab' }
 ];
 
-export function SkillsSection() {
+export function SkillsSection({ skills }) {
+  const list = skills?.items?.length ? skills.items : skillsList;
   return (
     <Section id="skills" className="bg-secondary/20 fade-in-up">
       <div className="text-center">
@@ -364,7 +365,7 @@ export function SkillsSection() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {skillsList.map((skill, index) => (
+        {list.map((skill, index) => (
           <Card
             key={skill.name}
             className="text-center group transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-2 hover:border-primary"

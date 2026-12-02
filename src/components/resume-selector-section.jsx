@@ -2,29 +2,17 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { FileText, Eye, Download } from 'lucide-react';
+import { FileText, Eye, Download, Star } from 'lucide-react';
 
 import { Section } from './section';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
+import { Badge } from './ui/badge';
 import { cn } from '@/lib/utils';
+import { DEFAULT_RESUMES } from '@/lib/default-data';
 
-const resumeList = [
-  {
-    id: 'resume-1',
-    title: 'Resume 1',
-    subtitle: 'Primary professional resume',
-    file: '/resume/Hayat_Ali_Resume.pdf',
-  },
-  {
-    id: 'resume-2',
-    title: 'Resume 2',
-    subtitle: 'Alternate resume version',
-    file: '/resume/Hayat_Ali_Resume2.pdf',
-  },
-];
-
-export function ResumeSelectorSection() {
+export function ResumeSelectorSection({ resumes = DEFAULT_RESUMES }) {
+  const list = resumes?.length ? resumes : DEFAULT_RESUMES;
   const [selectedResumeId, setSelectedResumeId] = useState(null);
 
   return (
@@ -34,18 +22,23 @@ export function ResumeSelectorSection() {
           Choose a Resume
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg px-2">
-          Visitors can select any CV version and view it instantly.
+          Visitors can select any CV version and view or download it instantly.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-        {resumeList.map((resume) => {
-          const isActive = resume.id === selectedResumeId;
+        {list.map((resume) => {
+          const id = resume.id || resume._id || resume.title;
+          const isActive = id === selectedResumeId;
+          const downloadHref = resume.file?.startsWith('/api/files/')
+            ? `${resume.file}?download=1`
+            : resume.file;
+
           return (
             <Card
-              key={resume.id}
+              key={id}
               onClick={() =>
-                setSelectedResumeId((prev) => (prev === resume.id ? null : resume.id))
+                setSelectedResumeId((prev) => (prev === id ? null : id))
               }
               className={cn(
                 'cursor-pointer transition-all duration-300 border-2 overflow-hidden',
@@ -68,10 +61,17 @@ export function ResumeSelectorSection() {
                 )}
               </CardHeader>
               <CardContent className="p-4 md:p-6">
-                <CardTitle className="flex items-center gap-2 text-lg md:text-xl">
-                  <FileText className="h-5 w-5" />
-                  {resume.title}
-                </CardTitle>
+                <div className="flex items-center justify-between gap-2">
+                  <CardTitle className="flex items-center gap-2 text-lg md:text-xl">
+                    <FileText className="h-5 w-5" />
+                    {resume.title}
+                  </CardTitle>
+                  {resume.isPrimary && (
+                    <Badge className="gap-1">
+                      <Star className="h-3 w-3" /> Latest
+                    </Badge>
+                  )}
+                </div>
                 <p className="text-muted-foreground mt-2">{resume.subtitle}</p>
 
                 {isActive && (
@@ -86,10 +86,10 @@ export function ResumeSelectorSection() {
                       </Link>
                     </Button>
                     <Button asChild variant="outline" className="w-full sm:w-auto">
-                      <Link href={resume.file} target="_blank" download>
+                      <a href={downloadHref} target="_blank" rel="noopener noreferrer" download>
                         <Download className="mr-2 h-4 w-4" />
                         Download Resume
-                      </Link>
+                      </a>
                     </Button>
                   </div>
                 )}

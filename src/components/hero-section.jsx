@@ -6,7 +6,7 @@ import { Button } from './ui/button';
 import { ArrowRight, Download } from 'lucide-react';
 import { Section } from './section';
 
-const dynamicTexts = [
+const defaultDynamicTexts = [
   "Hayat Ali",
   "Machine Learning Engineer",
   "Web Developer",
@@ -15,7 +15,18 @@ const dynamicTexts = [
   "Next.js Enthusiast",
 ];
 
-export function HeroSection() {
+export function HeroSection({ hero }) {
+  const dynamicTexts = hero?.dynamicTexts?.length ? hero.dynamicTexts : defaultDynamicTexts;
+  const displayName = hero?.name || 'Hayat Ali';
+  const tagline =
+    hero?.tagline ||
+    'A passionate Full-Stack Developer & Machine Learning Enthusiast creating modern, responsive, and user-friendly web applications.';
+  const avatarSrc = hero?.avatar || '/hayat.png';
+  const primaryCtaLabel = hero?.primaryCtaLabel || 'Get in Touch';
+  const primaryCtaHref = hero?.primaryCtaHref || '#contact';
+  const secondaryCtaLabel = hero?.secondaryCtaLabel || 'View CVs';
+  const secondaryCtaHref = hero?.secondaryCtaHref || '/resumes';
+
   const [currentText, setCurrentText] = useState('');
   const [textIndex, setTextIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
@@ -77,13 +88,13 @@ export function HeroSection() {
             <div className="w-[184px] h-[184px] md:w-[206px] md:h-[206px] rounded-full overflow-hidden border-4 border-primary/20 bg-muted animate-pulse" />
           </div>
           <h1 className="text-4xl font-extrabold tracking-tight md:text-6xl text-primary font-headline mb-4">
-            Hayat Ali
+            {displayName}
           </h1>
           <p className="text-xl md:text-2xl font-medium text-muted-foreground mb-8">
             Full-Stack Developer & Machine Learning Engineer
           </p>
           <p className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground leading-relaxed">
-            A passionate Full-Stack Developer & Machine Learning Enthusiast creating modern, responsive, and user-friendly web applications.
+            {tagline}
           </p>
         </div>
       </Section>
@@ -101,8 +112,8 @@ export function HeroSection() {
           <div className="relative w-[184px] h-[184px] md:w-[206px] md:h-[206px] p-[2px] bg-gradient-to-r from-primary/30 to-violet-500/30 group-hover:from-primary group-hover:to-violet-500 rounded-full transition-all duration-500 shadow-md transform hover:scale-[1.02]">
             <div className="w-full h-full rounded-full overflow-hidden border-2 border-background bg-card flex items-center justify-center">
               <img 
-                src="/hayat.png" 
-                alt="Hayat Ali" 
+                src={avatarSrc} 
+                alt={displayName} 
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 style={{ borderRadius: '100%' }}
               />
@@ -128,19 +139,19 @@ export function HeroSection() {
 
         {/* Core Narrative / Introduction */}
         <p className="max-w-2xl mx-auto mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed fade-in-up" style={{ animationDelay: '0.2s' }}>
-          A passionate Full-Stack Developer & Machine Learning Enthusiast creating modern, responsive, and user-friendly web applications.
+          {tagline}
         </p>
 
         {/* Call to Actions */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 w-full sm:w-auto fade-in-up" style={{ animationDelay: '0.4s' }}>
           <Button asChild size="lg" className="w-full sm:w-auto transition-shadow animated-gradient text-primary-foreground hover:shadow-lg hover:shadow-primary/50 text-base font-semibold">
-            <Link href="#contact">
-              Get in Touch <ArrowRight className="ml-2 w-4 h-4" />
+            <Link href={primaryCtaHref}>
+              {primaryCtaLabel} <ArrowRight className="ml-2 w-4 h-4" />
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg" className="w-full sm:w-auto hover:bg-accent hover:text-accent-foreground transition-all duration-300 text-base font-semibold">
-            <Link href="/resumes">
-              View CVs <Download className="ml-2 w-4 h-4" />
+            <Link href={secondaryCtaHref}>
+              {secondaryCtaLabel} <Download className="ml-2 w-4 h-4" />
             </Link>
           </Button>
         </div>

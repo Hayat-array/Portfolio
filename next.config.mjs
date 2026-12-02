@@ -3,19 +3,16 @@ const nextConfig = {
   /* config options here */
   allowedDevOrigins: ['10.16.43.124'],
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
-        pathname: '/**',
+        hostname: '**',
       },
       {
-        protocol: 'https',
-        hostname: '*.mongodb.net',
-        port: '',
-        pathname: '/**',
-      }
+        protocol: 'http',
+        hostname: '**',
+      },
     ],
   },
   // Suppress warnings for optional Genkit dependencies

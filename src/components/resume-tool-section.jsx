@@ -1,190 +1,420 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Button } from './ui/button';
 import Image from 'next/image';
 import { Section } from './section';
+import {
+  CERTIFICATE_CATEGORIES,
+  certificates as defaultCertificates,
+} from '@/lib/certificates-data';
+import {
+  Folder,
+  FileText,
+  ExternalLink,
+  Search,
+  Eye,
+  Download,
+  X,
+  Sparkles,
+  Maximize2,
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-const achievements = [
-  {
-    title: 'Technology Job Simulation - Deloitte (Forage)',
-    description: 'Completed the Technology Strategy & Innovation job simulation, focusing on cloud transformation, technology infrastructure, and business optimization.',
-    image: '/certificates/deloitte_mockup.png',
-  },
-  {
-    title: 'Adobe India Hackathon - Round 1',
-    description: 'Participated in Round 1 Online MCQ Assessment + Coding of Adobe India Hackathon organized by Adobe & Unstop.',
-    image: '/certificates/adobe_hackathon.png',
-  },
-  {
-    title: 'Tata Crucible Campus Quiz 2025',
-    description: 'Participated in Prelims Level 1 of the Tata Crucible Campus Quiz 2025, demonstrating commitment to national level competitions.',
-    image: '/certificates/tata_crucible.png',
-  },
-  {
-    title: 'GitHub & Open Source Workshop - Coding Ninjas',
-    description: 'Participated in a hands-on workshop on GitHub & Open Source Contribution conducted by 10X Club- Coding Ninjas.',
-    image: '/certificates/coding_ninjas_github.png',
-  },
-  {
-    title: 'Technology Entrepreneurship & Logical Reasoning',
-    description: 'Certified in Technology Entrepreneurship (Stanford) and Logical Reasoning (CareerRide) via Cursa platform.',
-    image: '/certificates/stanford_cursa.png',
-  },
-  {
-    title: 'Innovicion Hackathon - ICI FEST 25',
-    description: 'Participated in the Innovicion Hackathon during ICI FEST 25 at Swami Keshvanand Institute of Technology.',
-    image: '/certificates/ici_fest_hackathon.png',
-  },
-  {
-    title: 'DKMS BMST Blood Stem Cell Donor',
-    description: 'Registered as a potential blood stem cell donor with DKMS BMST Foundation India to help delete blood cancer.',
-    image: '/certificates/dkms_donor.png',
-  },
-  {
-    title: 'R-CAT Advanced Technology Program',
-    description: 'Admission and participation in Rajasthan Centre of Advanced Technology (R-CAT) for advanced technical studies.',
-    image: '/certificates/rcat_admit.png',
-  },
-  {
-    title: 'Oracle Cloud Infrastructure 2025 Certified Professional',
-    description: 'Certified expert in OCI Data Science, covering machine learning model lifecycle, cloud architecture, and optimization.',
-    image: '/certificates/oracle_v2.png',
-  },
-  {
-    title: 'Agentforce Champion & Innovator',
-    description: 'Mastered Agentforce concepts and implemented autonomous AI agents to drive business outcomes.',
-    image: '/certificates/agentforce.jpg',
-  },
-  {
-    title: 'Machine Learning - Infosys Springboard',
-    description: 'Completed a comprehensive certified course in Machine Learning using Python and data science frameworks.',
-    image: '/certificates/Machine-Learning.png',
-  },
-  {
-    title: 'Algorithmic Trading with Python, ML & AWS - Infosys Springboard',
-    description: 'Completed the Algorithmic Trading A-Z with Python, Machine Learning & AWS course on Infosys Springboard (June 2025).',
-    image: '/certificates/infosys.png',
-  },
-  {
-    title: 'PHP & MySQL Development',
-    description: 'Learned backend development using PHP and MySQL.',
-    image: '/certificates/php.jpg',
-  },
-  {
-    title: 'DSA with C++ - Scaler Academy',
-    description: 'Learned Data Structures & Algorithms in-depth using C++.',
-    image: '/certificates/dsaScaller.png',
-  },
-  {
-    title: '10X Online Coding Contest - JECRC & Coding Ninjas',
-    description: 'Participated in the 10X Online Coding Contest conducted by 10X Club-JECRC Foundation in collaboration with Coding Ninjas.',
-    image: '/certificates/code.png',
-  },
-  {
-    title: 'Web Development - Tech Probe',
-    description: 'Attended workshop on HTML, CSS, JS & React for building websites.',
-    image: '/certificates/Tech_probe.png',
-  },
-  {
-    title: 'C Programming Basics - JECRC',
-    description: 'Certified in basic C programming and problem solving.',
-    image: '/certificates/c.png',
-  },
-  {
-    title: 'Review Paper Publication',
-    description: 'Awarded for publishing a research review paper in a recognized academic journal.',
-    image: '/certificates/ReviewPaper.png',
-  },
-  {
-    title: 'Blood Donation - Re Life Blood Center',
-    description: 'Recognized for contributing to life-saving blood donation drives at Re Life Blood Center.',
-    image: '/certificates/blood.jpg',
-  },
-  {
-    title: 'Blood Donation - Aashayein Mega Camp (JECRC)',
-    description: 'Certificate of Appreciation for donating blood at the Aashayein - The Life Saviours Mega Blood Donation Camp at JECRC, Nov 2024.',
-    image: '/certificates/blood_donation.jpg',
-  },
-  {
-    title: 'Logical Reasoning - CareerRide (Cursa)',
-    description: 'Completed the Logical Reasoning by CareerRide course on the Cursa platform (11 hrs 02 min + 5 exercises).',
-    image: '/certificates/Logical.png',
-  },
-  {
-    title: 'National Narcotics Control Bureau Certificate',
-    description: 'Certified participant in the "Say No to Drugs" national initiative by the Narcotics Control Bureau.',
-    image: '/certificates/NBC.png',
-  },
-  {
-    title: 'Say No To Tobacco Awareness',
-    description: 'Certified for participating in the government initiative for tobacco awareness and prevention.',
-    image: '/certificates/No-tobaco.png',
-  },
-];
+export function ResumeToolSection({ certificates: certificatesProp }) {
+  const certificates = certificatesProp?.length ? certificatesProp : defaultCertificates;
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeCertId, setActiveCertId] = useState(null);
+  const [activeFormatMap, setActiveFormatMap] = useState({}); // { [id]: 'pdf' | 'image' }
+  const [previewCert, setPreviewCert] = useState(null);
 
-export function ResumeToolSection() {
-  // const [activeIndex, setActiveIndex] = useState(null);
-  const [activeAchievementIndex, setActiveAchievementIndex] = useState(null);
+  const categoriesList = useMemo(() => {
+    const dynamicCats = certificates.map((c) => c.category).filter(Boolean);
+    return Array.from(new Set([...CERTIFICATE_CATEGORIES, ...dynamicCats]));
+  }, [certificates]);
+
+  const filteredCertificates = useMemo(() => {
+    return certificates.filter((cert) => {
+      const matchesCategory =
+        selectedCategory === 'All' || cert.category === selectedCategory;
+      const query = searchQuery.trim().toLowerCase();
+      const matchesSearch =
+        !query ||
+        (cert.title || '').toLowerCase().includes(query) ||
+        (cert.issuer || '').toLowerCase().includes(query) ||
+        (cert.folder || '').toLowerCase().includes(query) ||
+        (cert.educationRef || '').toLowerCase().includes(query) ||
+        (cert.description || '').toLowerCase().includes(query);
+
+      return matchesCategory && matchesSearch;
+    });
+  }, [certificates, selectedCategory, searchQuery]);
+
+  const uniqueFolderCount = useMemo(() => {
+    return new Set(certificates.map((c) => c.folder || 'general')).size;
+  }, [certificates]);
+
+  const getDownloadHref = (url) =>
+    url?.startsWith('/api/files/') ? `${url}?download=1` : url;
 
   return (
     <Section id="resume-tool" className="py-16 fade-in-up">
-      <div className="mb-12 text-center">
-        <h2 className="mb-4 text-3xl font-bold md:text-4xl font-headline">
+      <div className="mb-10 text-center">
+        <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 text-xs font-semibold tracking-wide rounded-full border border-primary/20 bg-primary/10 text-primary">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Verified Credentials & Awards</span>
+        </div>
+        <h2 className="mb-4 text-3xl font-bold md:text-4xl font-headline tracking-tight">
           Achievements & Certificates
         </h2>
-        <p className="max-w-2xl mx-auto text-lg text-muted-foreground">
-          A passionate self-learner dedicated to turning ideas into real projects through consistent learning and hands-on practice.
+        <p className="max-w-2xl mx-auto text-base md:text-lg text-muted-foreground">
+          A curated collection of {certificates.length} credentials across {uniqueFolderCount} organized domains. Click any card to preview the certificate or PDF inline.
         </p>
+
+        {/* Search & Category Filter */}
+        <div className="mt-8 max-w-4xl mx-auto space-y-4 px-4">
+          <div className="relative max-w-md mx-auto">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="Search by title, organization, or folder..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2 text-sm rounded-full border border-border bg-card/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all text-foreground placeholder:text-muted-foreground"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground p-1"
+                aria-label="Clear search"
+              >
+                ✕
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            {categoriesList.map((cat) => {
+              const count =
+                cat === 'All'
+                  ? certificates.length
+                  : certificates.filter((c) => c.category === cat).length;
+              const isActive = selectedCategory === cat;
+
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 ${
+                    isActive
+                      ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25 scale-105'
+                      : 'bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground border border-border/40'
+                  }`}
+                >
+                  <span>{cat}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                      isActive
+                        ? 'bg-primary-foreground/20 text-primary-foreground'
+                        : 'bg-background/80 text-muted-foreground'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 ml-5 md:grid-cols-2 lg:grid-cols-3">
-        {achievements.map((achievement, index) => (
-          <Card
-            key={index}
-            onClick={() =>
-              setActiveAchievementIndex(index === activeAchievementIndex ? null : index)
-            }
-            className="overflow-hidden transition-all duration-300 cursor-pointer hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-2"
-            style={{ animationDelay: `${index * 100}ms` }}
+      {/* Grid of Certificates */}
+      {filteredCertificates.length === 0 ? (
+        <div className="text-center py-16 px-4 bg-muted/20 rounded-2xl max-w-md mx-auto border border-dashed border-border">
+          <p className="text-muted-foreground text-base">
+            No certificates found matching &quot;{searchQuery}&quot;.
+          </p>
+          <button
+            onClick={() => {
+              setSearchQuery('');
+              setSelectedCategory('All');
+            }}
+            className="mt-4 px-4 py-2 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
           >
-            <CardHeader className="p-0">
-              {activeAchievementIndex === index ? (
-                <Image
-                  src={achievement.image}
-                  alt={achievement.title}
-                  width={600}
-                  height={400}
-                  className="object-cover w-full h-auto rounded-b"
+            Reset Filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4 md:px-6">
+          {filteredCertificates.map((cert, index) => {
+            const id = cert.id || cert._id || cert.title;
+            const isActive = id === activeCertId;
+            const hasPdf = Boolean(cert.pdf);
+            const hasImage = Boolean(cert.image);
+            const activeFormat =
+              activeFormatMap[id] || (hasPdf && !hasImage ? 'pdf' : hasPdf ? 'pdf' : 'image');
+            const activeFileUrl = activeFormat === 'pdf' && hasPdf ? cert.pdf : cert.image || cert.pdf;
+
+            return (
+              <Card
+                key={id}
+                onClick={() => setActiveCertId((prev) => (prev === id ? null : id))}
+                className={cn(
+                  'cursor-pointer flex flex-col overflow-hidden border-2 transition-all duration-300 rounded-xl',
+                  isActive
+                    ? 'border-primary shadow-lg shadow-primary/25 md:col-span-2 lg:col-span-1'
+                    : 'border-border/50 hover:border-primary/40 hover:-translate-y-1'
+                )}
+                style={{ animationDelay: `${(index % 12) * 40}ms` }}
+              >
+                <CardHeader className="p-0 relative overflow-hidden">
+                  {isActive ? (
+                    <div
+                      className="w-full bg-muted/40"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {hasPdf && hasImage && (
+                        <div className="flex items-center justify-between px-3 py-2 bg-card border-b border-border/50">
+                          <div className="flex gap-1.5">
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant={activeFormat === 'pdf' ? 'default' : 'outline'}
+                              className="h-7 px-2.5 text-xs"
+                              onClick={() =>
+                                setActiveFormatMap((m) => ({ ...m, [id]: 'pdf' }))
+                              }
+                            >
+                              PDF Preview
+                            </Button>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant={activeFormat === 'image' ? 'default' : 'outline'}
+                              className="h-7 px-2.5 text-xs"
+                              onClick={() =>
+                                setActiveFormatMap((m) => ({ ...m, [id]: 'image' }))
+                              }
+                            >
+                              Image Preview
+                            </Button>
+                          </div>
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            className="h-7 w-7"
+                            onClick={() => setPreviewCert(cert)}
+                            title="Fullscreen Preview"
+                          >
+                            <Maximize2 className="h-3.5 w-3.5" />
+                          </Button>
+                        </div>
+                      )}
+
+                      {activeFormat === 'pdf' && hasPdf ? (
+                        <iframe
+                          title={cert.title}
+                          src={cert.pdf}
+                          className="w-full h-[380px] bg-white"
+                        />
+                      ) : hasImage ? (
+                        <div
+                          className="relative w-full h-[320px] bg-black/5 cursor-pointer"
+                          onClick={() => setPreviewCert(cert)}
+                        >
+                          <Image
+                            src={cert.image}
+                            alt={cert.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-contain p-2"
+                          />
+                        </div>
+                      ) : null}
+                    </div>
+                  ) : (
+                    <div className="relative flex h-44 items-center justify-center bg-primary animated-gradient text-primary-foreground font-semibold text-base px-4 text-center">
+                      <span>
+                        {hasPdf && !hasImage
+                          ? 'Click to view PDF'
+                          : 'Click to view certificate'}
+                      </span>
+
+                      {cert.folder && (
+                        <div className="absolute top-2.5 left-2.5 flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-background/90 text-foreground backdrop-blur-md shadow-sm">
+                          <Folder className="w-3 h-3 text-primary" />
+                          <span>{cert.folder}</span>
+                        </div>
+                      )}
+
+                      {cert.badge && (
+                        <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[10px] font-medium bg-background/90 text-foreground backdrop-blur-md shadow-sm">
+                          {cert.badge}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </CardHeader>
+
+                <CardContent className="flex flex-col flex-1 p-5 justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-xs font-medium text-primary line-clamp-1">
+                        {cert.issuer}
+                      </span>
+                      {hasPdf && (
+                        <span className="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                          {hasImage ? 'PDF + Image' : 'PDF'}
+                        </span>
+                      )}
+                    </div>
+
+                    <CardTitle className="text-base font-semibold leading-snug text-foreground">
+                      {cert.title}
+                    </CardTitle>
+
+                    {cert.educationRef && (
+                      <p className="mt-1 text-[11px] font-medium text-primary/80">
+                        Education: {cert.educationRef}
+                      </p>
+                    )}
+
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground line-clamp-3">
+                      {cert.description}
+                    </p>
+                  </div>
+
+                  {isActive && activeFileUrl && (
+                    <div
+                      className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-border/40"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Button asChild size="sm" className="flex-1">
+                        <a href={activeFileUrl} target="_blank" rel="noopener noreferrer">
+                          <Eye className="mr-1.5 h-3.5 w-3.5" />
+                          Open
+                        </a>
+                      </Button>
+                      <Button asChild size="sm" variant="outline" className="flex-1">
+                        <a
+                          href={getDownloadHref(activeFileUrl)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          download
+                        >
+                          <Download className="mr-1.5 h-3.5 w-3.5" />
+                          Download
+                        </a>
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setPreviewCert(cert)}
+                        title="Fullscreen"
+                      >
+                        <Maximize2 className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Lightbox Modal for Full Certificate / PDF Inspection */}
+      {previewCert && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={() => setPreviewCert(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-card border border-border rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-muted/40">
+              <div className="flex items-center gap-2.5">
+                <span className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                  <Folder className="w-3.5 h-3.5" />
+                  <span>{previewCert.folder || 'certificate'}</span>
+                </span>
+                <h3 className="text-sm md:text-base font-semibold text-foreground line-clamp-1">
+                  {previewCert.title}
+                </h3>
+              </div>
+              <button
+                onClick={() => setPreviewCert(null)}
+                className="p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                aria-label="Close modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="relative flex-1 min-h-[350px] md:min-h-[540px] bg-black/40 overflow-auto flex items-center justify-center p-3">
+              {previewCert.pdf && !previewCert.image ? (
+                <iframe
+                  title={previewCert.title}
+                  src={previewCert.pdf}
+                  className="w-full h-[70vh] rounded-lg bg-white"
                 />
               ) : (
-                <div className="flex h-48 text-center px-4 items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 py-2 animated-gradient text-primary-foreground">
-                  Click to view certificate
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-2 lucide lucide-arrow-right"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="m12 5 7 7-7 7"></path>
-                  </svg>
+                <div className="relative w-full h-[65vh] max-h-[700px]">
+                  <Image
+                    src={previewCert.image || previewCert.pdf}
+                    alt={previewCert.title}
+                    fill
+                    className="object-contain"
+                    priority
+                  />
                 </div>
               )}
-            </CardHeader>
-            <CardContent className="p-6">
-              <CardTitle className="text-lg ">{achievement.title}</CardTitle>
-              <p className="mt-2 text-muted-foreground">{achievement.description}</p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 py-3.5 border-t border-border bg-card">
+              <div>
+                <p className="text-xs font-semibold text-primary">
+                  {previewCert.issuer}
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2 max-w-xl">
+                  {previewCert.description}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                {previewCert.pdf && (
+                  <a
+                    href={previewCert.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>Open PDF</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+                {previewCert.image && (
+                  <a
+                    href={previewCert.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg border border-border bg-muted/60 text-foreground hover:bg-muted transition-colors"
+                  >
+                    <span>Open Image</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </Section>
   );
 }

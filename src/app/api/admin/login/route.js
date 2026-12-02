@@ -17,7 +17,7 @@ export async function POST(request) {
     return NextResponse.redirect(new URL('/admin/login?error=2', request.url));
   }
 
-  const response = NextResponse.redirect(new URL('/admin/messages', request.url));
+  const response = NextResponse.redirect(new URL('/admin/dashboard', request.url));
   response.cookies.set(ADMIN_COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
