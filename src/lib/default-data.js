@@ -125,6 +125,20 @@ export const DEFAULT_PROJECTS = [
     aiHint: 'LangGraph StateGraph AI Agent with conditional routing, FAISS RAG, multi-tool orchestration, and trajectory evaluation',
   },
   {
+    id: 'docmind-rag',
+    title: 'DocMind — RAG PDF Assistant',
+    description:
+      'Flask-based Retrieval-Augmented Generation (RAG) web app that lets users upload PDFs and ask document-grounded questions. Uses LangChain text splitters, Upstash Vector for semantic chunk indexing, Groq LLM for fast context-aware answers, and collapsible retrieved context chunks for full transparency.',
+    image: '/projects/docmind_rag_hero.jpg',
+    images: ['/projects/docmind_rag_hero.jpg'],
+    tags: ['Python', 'Flask', 'Upstash Vector', 'Groq', 'LangChain', 'RAG'],
+    category: 'AI / Python',
+    githubUrl: 'https://github.com/Hayat-array/DocMind',
+    liveUrl: '',
+    link: 'https://github.com/Hayat-array/DocMind',
+    aiHint: 'Flask RAG PDF question-answering app powered by Upstash Vector, Groq, and LangChain text splitters',
+  },
+  {
     id: 'al-mukammal-ecommerce',
     title: 'Al Mukammal - E-Commerce Platform',
     description:
