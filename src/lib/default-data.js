@@ -139,6 +139,20 @@ export const DEFAULT_PROJECTS = [
     aiHint: 'Flask RAG PDF question-answering app powered by Upstash Vector, Groq, and LangChain text splitters',
   },
   {
+    id: 'nexus-ai-platform',
+    title: 'NEXUS.AI — AI-Powered Learning Platform',
+    description:
+      'Cyberpunk-inspired AI-powered learning platform built with Next.js 14 (App Router), Tailwind CSS, MongoDB (Mongoose), and NextAuth.js. Features a trending AI Model Explorer, multi-role authentication (Admin, Teacher, Student), full course creation & enrollment, separate staff/student onboarding, and Dark/Light theme switching.',
+    image: '/projects/nexus_ai_hero.jpg',
+    images: ['/projects/nexus_ai_hero.jpg'],
+    tags: ['Next.js 14', 'MongoDB', 'Mongoose', 'NextAuth.js', 'Tailwind CSS', 'Cyberpunk UI'],
+    category: 'Web App',
+    liveUrl: 'https://nexus-ai-zeta-three.vercel.app/',
+    githubUrl: 'https://github.com/Hayat-array/NEXUS.AI',
+    link: 'https://nexus-ai-zeta-three.vercel.app/',
+    aiHint: 'AI-powered learning platform with frontier AI model explorer, multi-role RBAC, and course management',
+  },
+  {
     id: 'al-mukammal-ecommerce',
     title: 'Al Mukammal - E-Commerce Platform',
     description:
