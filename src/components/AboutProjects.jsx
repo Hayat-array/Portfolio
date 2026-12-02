@@ -113,6 +113,51 @@ export function AboutProjects() {
                         </div>
                     </div>
 
+                    {/* Featured Project 3: GoComet British Reverse Auction */}
+                    <div className="flex flex-col lg:flex-row-reverse items-stretch gap-12 group perspective-1000">
+                        <div className="flex-1 space-y-8 flex flex-col justify-center">
+                            <div className="p-10 rounded-3xl bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-2xl transition-all duration-700 group-hover:bg-white/[0.07] group-hover:border-emerald-400/40 h-full flex flex-col justify-center relative overflow-hidden group/text">
+                                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+
+                                <span className="text-xs font-bold tracking-[0.3em] text-emerald-400/70 uppercase mb-2">Enterprise Procurement Engine</span>
+                                <h3 className="text-4xl font-black text-white mb-6 tracking-tight group-hover:text-emerald-400 transition-colors duration-500">
+                                    GoComet <span className="text-emerald-400/80">Reverse Auction</span>
+                                </h3>
+
+                                <div className="space-y-6">
+                                    <p className="text-lg leading-relaxed text-slate-300 font-light">
+                                        A production-grade <span className="text-white font-medium">British Reverse Auction Engine</span> for Logistics RFQ Procurement, built with <span className="text-emerald-400/90 italic">Next.js 16, React 19, Prisma ORM & MySQL</span>. Enforces ACID transactions, millisecond-accurate trigger windows, and hard forced-close ceiling clamping.
+                                    </p>
+                                    <p className="text-lg leading-relaxed text-slate-400 font-light">
+                                        Syncs the Buyer Command Center &amp; Supplier Cockpit in real time via <span className="text-emerald-400">Server-Sent Events (SSE)</span>, featuring deterministic L1–Ln leaderboards, audit timelines, and 21 automated engine &amp; RBAC tests.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="flex-1 relative">
+                            <div className="absolute -inset-10 bg-emerald-500/25 rounded-[60px] blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -z-10 animate-pulse" />
+
+                            <div className="relative h-full rounded-3xl overflow-hidden border-2 border-white/10 transition-all duration-700 group-hover:scale-[1.05] group-hover:-rotate-y-12 group-hover:rotate-x-2 group-hover:border-emerald-400/60 shadow-[0_0_80px_-20px_rgba(16,185,129,0.35)] aspect-[16/10] lg:aspect-auto">
+                                <Image
+                                    src="/projects/gocommet_british_auction_hero.jpg"
+                                    alt="GoComet British Reverse Auction RFQ Procurement System"
+                                    fill
+                                    className="object-cover contrast-[1.1] brightness-[1.05]"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-400/10 to-transparent h-1/2 w-full -top-1/2 group-hover:animate-scan z-10" />
+                                <div className="absolute inset-x-0 top-0 h-[200%] w-[150%] bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-[150%] -translate-y-[50%] group-hover:translate-x-[150%] transition-transform duration-1500 ease-in-out z-20" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#030014] via-transparent to-transparent opacity-90" />
+
+                                <div className="absolute bottom-6 left-6 right-6">
+                                    <div className="bg-black/60 backdrop-blur-xl border border-white/10 p-4 rounded-2xl opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-700">
+                                        <p className="text-[10px] font-bold tracking-[0.2em] text-emerald-400 uppercase mb-1">Real-Time Engine</p>
+                                        <p className="text-sm text-white font-medium">SSE Leaderboard, Trigger Windows &amp; MySQL ACID</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     {/* Project 1: Bank Management System */}
                     <div className="flex flex-col lg:flex-row items-stretch gap-12 group perspective-1000">
                         <div className="flex-1 space-y-8 order-2 lg:order-1 flex flex-col justify-center">

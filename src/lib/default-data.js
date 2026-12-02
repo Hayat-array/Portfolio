@@ -97,6 +97,20 @@ export const DEFAULT_PROJECTS = [
     aiHint: 'Autonomous data analysis platform with Planner/Coder/Validator agents, FAISS RAG, and sandboxed Python execution',
   },
   {
+    id: 'gocommet-british-auction',
+    title: 'GoComet — British Reverse Auction RFQ Engine',
+    description:
+      'Production-grade full-stack British Reverse Auction Engine integrated into an enterprise Logistics RFQ Procurement Platform. Built with Next.js 16 (App Router), React 19, Tailwind CSS v4, Prisma ORM, and MySQL with ACID transactions, millisecond-accurate trigger windows (BID_RECEIVED, RANK_CHANGE, L1_CHANGE), hard forcedCloseTime ceiling clamping, live L1–Ln leaderboard, Server-Sent Events (SSE), and 21 automated tests.',
+    image: '/projects/gocommet_british_auction_hero.jpg',
+    images: ['/projects/gocommet_british_auction_hero.jpg'],
+    tags: ['Next.js 16', 'React 19', 'Tailwind CSS v4', 'Prisma ORM', 'MySQL', 'SSE', 'Zod v4', 'Node Test'],
+    category: 'Full Stack',
+    githubUrl: 'https://github.com/Hayat-array/Reverse_Auction',
+    liveUrl: '',
+    link: 'https://github.com/Hayat-array/Reverse_Auction',
+    aiHint: 'Enterprise Logistics RFQ British Reverse Auction engine with live L1-Ln leaderboard, SSE stream, and forced-close anti-sniping logic',
+  },
+  {
     id: 'al-mukammal-ecommerce',
     title: 'Al Mukammal - E-Commerce Platform',
     description:
