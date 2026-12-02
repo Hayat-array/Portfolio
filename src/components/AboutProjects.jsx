@@ -158,6 +158,51 @@ export function AboutProjects() {
                         </div>
                     </div>
 
+                    {/* Featured Project 4: Claudex AI Agent System */}
+                    <div className="flex flex-col lg:flex-row items-stretch gap-12 group perspective-1000">
+                        <div className="flex-1 space-y-8 order-2 lg:order-1 flex flex-col justify-center">
+                            <div className="p-10 rounded-3xl bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-2xl transition-all duration-700 group-hover:bg-white/[0.07] group-hover:border-fuchsia-400/40 h-full flex flex-col justify-center relative overflow-hidden group/text">
+                                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-fuchsia-400/60 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+
+                                <span className="text-xs font-bold tracking-[0.3em] text-fuchsia-400/70 uppercase mb-2">Stateful AI Agent Pipeline</span>
+                                <h3 className="text-4xl font-black text-white mb-6 tracking-tight group-hover:text-fuchsia-400 transition-colors duration-500">
+                                    Claudex <span className="text-fuchsia-400/80">AI Agent</span>
+                                </h3>
+
+                                <div className="space-y-6">
+                                    <p className="text-lg leading-relaxed text-slate-300 font-light">
+                                        A full-stack <span className="text-white font-medium">LangGraph StateGraph</span> agent system powered by Flask, Groq Llama 3.3, and HuggingFace + FAISS RAG. Implements <span className="text-fuchsia-400/90 italic">Planner → Router → Tool/RAG → LLM → Validator</span> pipelines with automated retry loops.
+                                    </p>
+                                    <p className="text-lg leading-relaxed text-slate-400 font-light">
+                                        Orchestrates 5 specialized tools (AST Calculator, OpenWeatherMap, DuckDuckGo/Tavily Search, YAKE Keywords, and PDF/TXT RAG) with live <span className="text-fuchsia-400">Trajectory Evaluation</span> &amp; node-level latency metrics.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="flex-1 relative order-1 lg:order-2">
+                            <div className="absolute -inset-10 bg-fuchsia-500/25 rounded-[60px] blur-[100px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -z-10 animate-pulse" />
+
+                            <div className="relative h-full rounded-3xl overflow-hidden border-2 border-white/10 transition-all duration-700 group-hover:scale-[1.05] group-hover:rotate-y-12 group-hover:rotate-x-2 group-hover:border-fuchsia-400/60 shadow-[0_0_80px_-20px_rgba(217,70,239,0.35)] aspect-[16/10] lg:aspect-auto">
+                                <Image
+                                    src="/projects/claudex_ai_hero.jpg"
+                                    alt="Claudex LangGraph AI Agent System"
+                                    fill
+                                    className="object-cover contrast-[1.1] brightness-[1.05]"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-fuchsia-400/10 to-transparent h-1/2 w-full -top-1/2 group-hover:animate-scan z-10" />
+                                <div className="absolute inset-x-0 top-0 h-[200%] w-[150%] bg-gradient-to-tr from-transparent via-white/10 to-transparent -translate-x-[150%] -translate-y-[50%] group-hover:translate-x-[150%] transition-transform duration-1500 ease-in-out z-20" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#030014] via-transparent to-transparent opacity-90" />
+
+                                <div className="absolute bottom-6 left-6 right-6">
+                                    <div className="bg-black/60 backdrop-blur-xl border border-white/10 p-4 rounded-2xl opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-700">
+                                        <p className="text-[10px] font-bold tracking-[0.2em] text-fuchsia-400 uppercase mb-1">Orchestration</p>
+                                        <p className="text-sm text-white font-medium">LangGraph StateGraph, FAISS RAG &amp; Trajectory Eval</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     {/* Project 1: Bank Management System */}
                     <div className="flex flex-col lg:flex-row items-stretch gap-12 group perspective-1000">
                         <div className="flex-1 space-y-8 order-2 lg:order-1 flex flex-col justify-center">

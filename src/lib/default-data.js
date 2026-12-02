@@ -111,6 +111,20 @@ export const DEFAULT_PROJECTS = [
     aiHint: 'Enterprise Logistics RFQ British Reverse Auction engine with live L1-Ln leaderboard, SSE stream, and forced-close anti-sniping logic',
   },
   {
+    id: 'claudex-ai-agent',
+    title: 'Claudex — LangGraph AI Agent System',
+    description:
+      'Full-stack AI Agent system built with Flask, LangGraph StateGraph, and FAISS RAG. Orchestrates Stateful Directed Graphs, conditional routing, retry loops (max 3x), multi-tool execution (AST Calculator, OpenWeatherMap, DuckDuckGo/Tavily Search, YAKE Keywords, PDF/TXT RAG), and real-time trajectory evaluation metrics.',
+    image: '/projects/claudex_ai_hero.jpg',
+    images: ['/projects/claudex_ai_hero.jpg'],
+    tags: ['Python', 'Flask', 'LangGraph', 'LangChain', 'FAISS RAG', 'Groq Llama 3.3', 'Multi-Tool'],
+    category: 'AI / Python',
+    githubUrl: 'https://github.com/Hayat-array/Claudex',
+    liveUrl: '',
+    link: 'https://github.com/Hayat-array/Claudex',
+    aiHint: 'LangGraph StateGraph AI Agent with conditional routing, FAISS RAG, multi-tool orchestration, and trajectory evaluation',
+  },
+  {
     id: 'al-mukammal-ecommerce',
     title: 'Al Mukammal - E-Commerce Platform',
     description:
