@@ -69,6 +69,20 @@ export const DEFAULT_RESUMES = [
 
 export const DEFAULT_PROJECTS = [
   {
+    id: 'rtx-computer-dubai',
+    title: 'RTX Computer Dubai — UAE Laptop E-Commerce',
+    description:
+      'Flagship enterprise-grade UAE laptop e-commerce & omni-channel retail platform engineered for RTX Computer Dubai. Features zero-trust server-side price validation, JWT & Edge middleware auth, live SSE + Leaflet radar order tracking across 7 Emirates, AI Concierge, WhatsApp dispatch, and a full Admin Command Center.',
+    image: '/projects/rtx_computers_hero.jpg',
+    images: ['/projects/rtx_computers_hero.jpg'],
+    tags: ['Next.js 15', 'React 19', 'MongoDB', 'Mongoose', 'JWT Auth', 'SSE', 'Leaflet', 'Tailwind CSS'],
+    category: 'Web App',
+    liveUrl: 'https://rtxcomputers.vercel.app/',
+    githubUrl: 'https://github.com/Hayat-array/RTXComputers',
+    link: 'https://rtxcomputers.vercel.app/',
+    aiHint: 'Enterprise UAE laptop e-commerce platform with live radar order tracking, AI concierge, and admin command center',
+  },
+  {
     id: 'al-mukammal-ecommerce',
     title: 'Al Mukammal - E-Commerce Platform',
     description:
