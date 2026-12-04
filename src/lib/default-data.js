@@ -44,6 +44,7 @@ export const DEFAULT_CONTACT = {
   telegramUrl: '',
   discordUrl: '',
   websiteUrl: '',
+  upiId: '',
   customLinks: [],
   footerName: 'Hayat Ali',
 };

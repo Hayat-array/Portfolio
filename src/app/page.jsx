@@ -29,7 +29,11 @@ export default async function Home() {
     getSiteContentData(),
   ]);
 
-  const upiId = process.env.UPI_ID || process.env.NEXT_PUBLIC_UPI_ID || '';
+  const upiId =
+    siteContent?.contact?.upiId ||
+    process.env.UPI_ID ||
+    process.env.NEXT_PUBLIC_UPI_ID ||
+    '';
 
   return (
     <div className="flex flex-col min-h-screen bg-background">

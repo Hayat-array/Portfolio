@@ -278,7 +278,11 @@ export function SiteContentManager({ initialSiteContent, initialSkills = [], onN
               <label className="text-sm font-medium">Personal Website URL (Optional)</label>
               <Input value={contact.websiteUrl || ''} onChange={(e) => setContact({ ...contact, websiteUrl: e.target.value })} placeholder="https://mywebsite.com" />
             </div>
-            <div className="space-y-1.5 md:col-span-2">
+            <div className="space-y-1.5">
+              <label className="text-sm font-medium">UPI ID for Buy Me a Coffee (Optional)</label>
+              <Input value={contact.upiId || ''} onChange={(e) => setContact({ ...contact, upiId: e.target.value })} placeholder="yourname@okaxis or mobile@ybl" />
+            </div>
+            <div className="space-y-1.5">
               <label className="text-sm font-medium">Footer Name</label>
               <Input value={contact.footerName || ''} onChange={(e) => setContact({ ...contact, footerName: e.target.value })} />
             </div>
