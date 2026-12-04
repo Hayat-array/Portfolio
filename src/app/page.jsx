@@ -9,6 +9,7 @@ import { StudiesSection } from '@/components/StudiesSection';
 import { AboutSection } from '@/components/AboutSection';
 import { AboutProjects } from '@/components/AboutProjects';
 import { BlogsSection } from '@/components/BlogsSection';
+import { BuyCoffee } from '@/components/BuyCoffee';
 import {
   getBlogsData,
   getCertificatesData,
@@ -28,6 +29,8 @@ export default async function Home() {
     getSiteContentData(),
   ]);
 
+  const upiId = process.env.UPI_ID || process.env.NEXT_PUBLIC_UPI_ID || '';
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
@@ -40,6 +43,7 @@ export default async function Home() {
         <StudiesSection studies={studies} />
         <BlogsSection blogs={blogs} />
         <AboutSection about={siteContent.about} />
+        <BuyCoffee upiId={upiId} />
         <ContactSection />
       </main>
       <Footer contact={siteContent.contact} />

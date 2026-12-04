@@ -9,12 +9,22 @@ import {
 } from './default-data';
 import { academicRecords, certificates as defaultCertificates } from './certificates-data';
 
+let dbUnavailableUntil = 0;
+
 export async function getPortfolioDb(timeoutMs = 2000) {
-  const client = await Promise.race([
-    clientPromise,
-    new Promise((_, reject) => setTimeout(() => reject(new Error('DB connection timeout')), timeoutMs)),
-  ]);
-  return client.db('portfolio');
+  if (Date.now() < dbUnavailableUntil) {
+    throw new Error('DB temporarily unavailable (fast fallback)');
+  }
+  try {
+    const client = await Promise.race([
+      clientPromise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error('DB connection timeout')), timeoutMs)),
+    ]);
+    return client.db('portfolio');
+  } catch (err) {
+    dbUnavailableUntil = Date.now() + 30_000;
+    throw err;
+  }
 }
 
 function slugify(str) {

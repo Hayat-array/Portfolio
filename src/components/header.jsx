@@ -8,7 +8,7 @@ import {
   Menu, X,
   Home, Code, Folder, Award,
   User, FileText, MessageCircle,
-  Mail, Shield, BookOpen
+  Mail, Shield, BookOpen, Coffee
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
@@ -104,6 +104,15 @@ export function Header() {
 
           {/* 🔹 Right Section */}
           <div className="flex items-center justify-end gap-2">
+            <Link
+              href="/#support"
+              title="Great code runs on midnight coffee — spark the next commit ✨"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-primary/15 to-violet-500/15 px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm transition-all duration-300 hover:scale-105 hover:border-amber-500/70 hover:shadow-md hover:shadow-amber-500/20 whitespace-nowrap"
+            >
+              <Coffee className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span className="hidden lg:inline">Sponsor a 2 AM Commit</span>
+              <span className="lg:hidden">2 AM Fuel</span>
+            </Link>
 
             <ThemeToggle />
 
@@ -137,6 +146,14 @@ export function Header() {
                         {link.label}
                       </Link>
                     ))}
+                    <Link
+                      href="/#support"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 px-3 py-2.5 mt-2 rounded-lg border border-amber-500/40 bg-gradient-to-r from-amber-500/15 to-primary/15 font-semibold text-sm hover:border-amber-500/70 transition"
+                    >
+                      <Coffee className="w-5 h-5 text-amber-500 shrink-0" />
+                      Sponsor a 2 AM Commit
+                    </Link>
                   </nav>
 
                 </SheetContent>
