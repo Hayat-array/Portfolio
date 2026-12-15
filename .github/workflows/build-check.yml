@@ -23,4 +23,8 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
       - name: Build Next.js application
+        # Placeholder only: application code skips database access during build.
+        # Never use real production credentials in pull-request workflows.
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/portfolio_ci_not_connected
         run: npm run build
