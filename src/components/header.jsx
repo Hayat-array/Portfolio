@@ -203,6 +203,14 @@ export function Header({ projects = [], blogs = [], skills = [] }) {
 
         <div className="hidden shrink-0 items-center gap-2 xl:flex">
           <CommandPalette projects={projects} blogs={blogs} skills={skills} />
+          <Link
+            href="/support"
+            aria-label="Fuel the Code — buy a coffee"
+            className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#efd9a8] bg-[#fff6e4] px-3 text-[11px] font-semibold text-[#8a5c16] transition-all hover:-translate-y-0.5 hover:bg-[#ffefcf] dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-900/50"
+          >
+            <Coffee className="h-3.5 w-3.5 shrink-0" />
+            <span>Fuel the Code</span>
+          </Link>
           <Link href="/resumes" className="button-primary inline-flex h-10 items-center whitespace-nowrap rounded-xl px-4 text-xs font-semibold text-white">
             Resume
           </Link>
@@ -211,6 +219,14 @@ export function Header({ projects = [], blogs = [], skills = [] }) {
 
         <div className="flex shrink-0 items-center gap-1 xl:hidden">
           <CommandPalette projects={projects} blogs={blogs} skills={skills} />
+          <Link
+            href="/support"
+            aria-label="Fuel the Code — buy a coffee"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#efd9a8] bg-[#fff6e4] text-[#8a5c16] transition-colors hover:bg-[#ffefcf] dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200 sm:w-auto sm:gap-1.5 sm:rounded-xl sm:px-2.5"
+          >
+            <Coffee className="h-4 w-4 shrink-0" />
+            <span className="hidden text-[11px] font-semibold sm:inline">Coffee</span>
+          </Link>
           <Link href="/resumes" aria-label="View resume" className="button-primary hidden h-9 items-center whitespace-nowrap rounded-xl px-3 text-xs font-semibold text-white sm:inline-flex">Resume</Link>
           <ThemeToggle />
           {mounted ? (
