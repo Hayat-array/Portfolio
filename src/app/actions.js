@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { adaptResume } from '@/ai/flows/adapt-resume';
 import clientPromise from '@/lib/mongodb';
+import { decryptChatText, encryptChatText } from '@/lib/chat-crypto';
 import { sendAdminNewMessageNotification } from '@/lib/mailer';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 import {
@@ -48,7 +49,7 @@ async function insertChatMessage(db, payload) {
     threadId: payload.threadId,
     name: payload.name,
     email: payload.email,
-    message: payload.message,
+    message: encryptChatText(payload.message),
     sender: payload.sender,
     createdAt: payload.createdAt || new Date(),
     isReadByAdmin: payload.sender === 'admin',
@@ -188,6 +189,7 @@ export async function submitContactForm(values) {
 
     await db.collection('contacts').insertOne({
       ...parsed.data,
+      message: encryptChatText(parsed.data.message),
       threadId,
       isRead: false,
       replied: false,
@@ -246,6 +248,7 @@ export async function sendUserChatMessage(formData) {
   }
 
   if (!(await isAdminAuthenticated())) {
+    let sentOk = false;
     try {
       const client = await clientPromise;
       const db = client.db('portfolio');
@@ -278,11 +281,16 @@ export async function sendUserChatMessage(formData) {
 
       revalidatePath('/chat');
       revalidatePath('/admin/messages');
-      redirect('/chat?status=sent');
+      sentOk = true;
     } catch (error) {
+      if (error?.digest?.startsWith('NEXT_REDIRECT')) throw error;
       console.error('Failed to send chat message:', error);
-      redirect('/chat?status=error&message=Could%20not%20send%20your%20message%20right%20now.');
     }
+
+    if (sentOk) {
+      redirect('/chat?status=sent');
+    }
+    redirect('/chat?status=error&message=Could%20not%20send%20your%20message%20right%20now.');
   }
 
   redirect('/chat?status=error&message=Unauthorized%20route%20for%20user%20chat.');
@@ -362,7 +370,7 @@ export async function getUserChatMessages() {
       threadId: message.threadId,
       name: message.name,
       email: message.email,
-      message: message.message,
+      message: decryptChatText(message.message),
       sender: message.sender,
       createdAt: message.createdAt ? new Date(message.createdAt).toISOString() : null,
     }));
@@ -372,9 +380,9 @@ export async function getUserChatMessages() {
   }
 }
 
-export async function getAdminChatThreads() {
+export async function getAdminChatThreads({ includeError = false } = {}) {
   if (!(await isAdminAuthenticated())) {
-    return [];
+    return includeError ? { threads: [], error: 'Unauthorized' } : [];
   }
 
   try {
@@ -418,21 +426,24 @@ export async function getAdminChatThreads() {
       thread.messages.push({
         _id: message._id.toString(),
         sender: message.sender,
-        message: message.message,
+        message: decryptChatText(message.message),
         name: message.name,
         email: message.email,
         createdAt: message.createdAt ? new Date(message.createdAt).toISOString() : null,
       });
     }
 
-    return Array.from(threadsMap.values()).sort((a, b) => {
+    const sortedThreads = Array.from(threadsMap.values()).sort((a, b) => {
       const aTime = a.lastMessageAt ? new Date(a.lastMessageAt).getTime() : 0;
       const bTime = b.lastMessageAt ? new Date(b.lastMessageAt).getTime() : 0;
       return bTime - aTime;
     });
+
+    return includeError ? { threads: sortedThreads, error: null } : sortedThreads;
   } catch (error) {
     console.error('Failed to fetch admin chat threads:', error);
-    return [];
+    const errorMessage = error?.message || 'Could not connect to MongoDB.';
+    return includeError ? { threads: [], error: errorMessage } : [];
   }
 }
 
@@ -448,6 +459,7 @@ export async function deleteUserChatConversation() {
     redirect('/chat/auth?error=Please%20login%20again%20to%20delete%20your%20chat.');
   }
 
+  let deletedOk = false;
   try {
     const client = await clientPromise;
     const db = client.db('portfolio');
@@ -455,11 +467,16 @@ export async function deleteUserChatConversation() {
     await clearChatThreadCookie();
     revalidatePath('/chat');
     revalidatePath('/admin/messages');
-    redirect('/chat?status=deleted');
+    deletedOk = true;
   } catch (error) {
+    if (error?.digest?.startsWith('NEXT_REDIRECT')) throw error;
     console.error('Failed to delete user chat conversation:', error);
-    redirect('/chat?status=error&message=Could%20not%20delete%20your%20chat%20right%20now.');
   }
+
+  if (deletedOk) {
+    redirect('/chat?status=deleted');
+  }
+  redirect('/chat?status=error&message=Could%20not%20delete%20your%20chat%20right%20now.');
 }
 
 export async function deleteAdminChatConversation(threadId) {

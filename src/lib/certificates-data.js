@@ -246,7 +246,7 @@ export const certificates = [
     folder: 'epilipsy',
     title: 'Hack Arya Verse 2.0 - Trophy Presentation',
     issuer: 'Arya College of Engineering & I.T.',
-    description: 'Honored on stage with the 2nd Runner Up trophy at Hack Arya Verse 2.0 among hundreds of competing developers and engineering teams.',
+    description: 'Honored on stage with the 2nd Runner Up trophy at Hack Arya Verse 2.0.',
     image: '/certificates/epilipsy/hayat.jpg',
     category: 'Hackathons & Contests',
     badge: 'Award Ceremony',
@@ -483,8 +483,18 @@ export const certificates = [
 // Academic Studies & Marksheets
 export const academicRecords = [
   {
+    title: 'B.Tech 3rd Year 6th Semester Result',
+    description: 'RTU Kota VI Semester — Computer Science & Engineering. SGPA: 9.28, cumulative CGPA: 9.11.',
+    sgpa: '9.28',
+    cgpa: '9.11',
+    grade: 'SGPA 9.28 · CGPA 9.11',
+    category: 'Academic',
+    institution: 'RTU Kota / JECRC',
+  },
+  {
     title: 'B.Tech 3rd Year 5th Semester Result',
-    description: 'RTU Kota V Semester Exam 2025 — Computer Science & Engineering. Continuing high academic consistency in core engineering.',
+    description: 'RTU Kota V Semester Exam 2025 — Computer Science & Engineering. Cumulative CGPA on this marksheet: 9.08.',
+    cgpa: '9.08',
     image: '/study/RTU-5TH SEM.jpeg',
     category: 'Academic',
     institution: 'RTU Kota / JECRC',

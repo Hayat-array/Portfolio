@@ -190,16 +190,16 @@ export function BuyCoffee({ upiId = '', enableRazorpay = false }) {
     }
 
   return (
-    <Section id="support" className="py-12 fade-in-up">
+    <Section id="support" className="py-8 fade-in-up sm:py-10">
       <div className="max-w-xl mx-auto px-4">
-        <Card className="border-primary/20 shadow-lg shadow-primary/5 overflow-hidden">
+        <Card className="overflow-hidden rounded-2xl border-[#eadbbd] bg-card shadow-[0_24px_60px_-46px_rgba(122,84,27,0.38)] dark:border-amber-900/50">
           <CardHeader className="text-center pb-4">
-            <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-[#fff2d7] text-[#9a6217] dark:bg-amber-950/60 dark:text-amber-200">
               <Coffee className="h-6 w-6" />
             </div>
-            <CardTitle className="text-2xl font-bold font-headline">Buy Me a Coffee</CardTitle>
+            <CardTitle className="font-headline text-2xl font-semibold tracking-[-0.03em]">Sponsor a 2 AM Commit</CardTitle>
             <CardDescription>
-              Enjoyed my open-source projects or tools? Support my work via Direct UPI or QR.
+              Optional support for open-source experiments and future projects. Please contribute only if you want to.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -358,7 +358,7 @@ export function BuyCoffee({ upiId = '', enableRazorpay = false }) {
               </Button>
             ) : (
               <p className="text-xs text-center text-muted-foreground py-2">
-                Set <code className="font-mono">UPI_ID</code> in <code className="font-mono">.env</code> to enable Direct UPI payments.
+                                Direct UPI is not configured yet. Payment details can be added in Admin → Site content.
               </p>
             )}
 
@@ -381,8 +381,10 @@ export function BuyCoffee({ upiId = '', enableRazorpay = false }) {
                         <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground pt-1">
                             <ShieldCheck className="h-3.5 w-3.5 text-primary" />
                             {method === 'upi' && upiId
-                                ? 'Zero-fee Direct UPI transfer (GPay / PhonePe / Paytm / BHIM)'
-                                : 'Secured by Razorpay with server-side HMAC SHA-256 verification'}
+                                ? 'Direct UPI transfer using your preferred UPI app.'
+                                : enableRazorpay
+                                  ? 'Checkout is handled by Razorpay with server-side payment verification.'
+                                  : 'Optional support will be available after payment details are configured.'}
                         </p>
                     </CardContent>
                 </Card>

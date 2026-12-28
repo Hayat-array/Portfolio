@@ -159,7 +159,7 @@ function ThreadReplyBox({ thread, onMessageAdded, onFeedback }) {
   );
 }
 
-export function AdminMessagesClient({ initialThreads = [] }) {
+export function AdminMessagesClient({ initialThreads = [], dbError = null }) {
   const [threads, setThreads] = useState(initialThreads);
   const [feedback, setFeedback] = useState(null);
   const [sharingMsgId, setSharingMsgId] = useState('');
@@ -211,7 +211,7 @@ export function AdminMessagesClient({ initialThreads = [] }) {
       } else {
         setFeedback({
           type: 'warning',
-          text: `SMTP not configured (${data.emailReason || 'missing SMTP env vars'}). Use the button to open your email app with full context:`,
+          text: `Email could not be sent (${data.emailReason || 'check SMTP logs'}). Use the button to open your email app with full context:`,
           mailtoUrl: data.mailtoUrl || '',
         });
       }
@@ -251,7 +251,15 @@ export function AdminMessagesClient({ initialThreads = [] }) {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            {unreadCount > 0 ? (
+            {dbError ? (
+              <div className="rounded-md border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold">Database connection error</p>
+                  <p className="text-xs opacity-90 mt-0.5">{dbError}</p>
+                </div>
+              </div>
+            ) : unreadCount > 0 ? (
               <div className="rounded-md border border-primary/30 bg-primary/10 px-4 py-3 text-sm">
                 You have <span className="font-semibold">{unreadCount}</span> unread message{unreadCount > 1 ? 's' : ''}.
               </div>
@@ -293,7 +301,16 @@ export function AdminMessagesClient({ initialThreads = [] }) {
           </CardContent>
         </Card>
 
-        {threads.length === 0 ? (
+        {dbError ? (
+          <Card>
+            <CardHeader>
+              <CardTitle>Messages unavailable</CardTitle>
+              <CardDescription>
+                Admin Inbox could not reach MongoDB Atlas right now. Fix the connection above and refresh this page.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        ) : threads.length === 0 ? (
           <Card>
             <CardHeader>
               <CardTitle>No messages yet</CardTitle>
@@ -396,6 +413,33 @@ export function AdminMessagesClient({ initialThreads = [] }) {
           </div>
         )}
       </div>
+      {feedback && (
+        <div
+          className={`fixed bottom-5 right-5 z-50 max-w-md rounded-xl border px-4 py-3 text-xs shadow-2xl backdrop-blur-md flex flex-wrap items-center justify-between gap-2 ${
+            feedback.type === 'error'
+              ? 'border-destructive/50 bg-card/95 text-destructive'
+              : feedback.type === 'warning'
+                ? 'border-amber-500/50 bg-card/95 text-amber-700 dark:text-amber-300'
+                : 'border-emerald-500/50 bg-card/95 text-emerald-700 dark:text-emerald-300'
+          }`}
+        >
+          <span className="flex items-center gap-2">
+            {feedback.type === 'error' ? (
+              <AlertCircle className="h-4 w-4 shrink-0" />
+            ) : (
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+            )}
+            <span>{feedback.text}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setFeedback(null)}
+            className="text-[11px] font-semibold opacity-70 hover:opacity-100"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
     </main>
   );
 }

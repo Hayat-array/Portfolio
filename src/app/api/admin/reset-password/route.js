@@ -1,6 +1,15 @@
+import { timingSafeEqual } from 'crypto';
 import { NextResponse } from 'next/server';
 import clientPromise from '@/lib/mongodb';
 import { ADMIN_COOKIE_NAME } from '@/lib/admin-auth';
+import { hashPassword } from '@/lib/password-hash';
+
+function safeOtpEqual(a, b) {
+  const bufA = Buffer.from(String(a || '').trim(), 'utf8');
+  const bufB = Buffer.from(String(b || '').trim(), 'utf8');
+  if (bufA.length === 0 || bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
+}
 
 export async function POST(request) {
   try {
@@ -27,7 +36,7 @@ export async function POST(request) {
       return NextResponse.json({ success: false, error: 'OTP has expired. Please request a new one.' }, { status: 400 });
     }
 
-    if (record.otp !== otp.trim()) {
+    if (!safeOtpEqual(record.otp, otp)) {
       return NextResponse.json({ success: false, error: 'Incorrect OTP.' }, { status: 400 });
     }
 
@@ -37,10 +46,11 @@ export async function POST(request) {
       { $set: { used: true } }
     );
 
-    // Store the new password in DB (so it takes effect without redeploying)
+    // Store salted scrypt hash (never plaintext password) in DB
+    const passwordHash = hashPassword(newPassword);
     await db.collection('admin_settings').updateOne(
       { key: 'admin_password' },
-      { $set: { key: 'admin_password', value: newPassword, updatedAt: new Date() } },
+      { $set: { key: 'admin_password', value: passwordHash, updatedAt: new Date() } },
       { upsert: true }
     );
 

@@ -4,10 +4,12 @@ import {
   DEFAULT_BLOGS,
   DEFAULT_CONTACT,
   DEFAULT_HERO,
+  DEFAULT_PRIVACY,
   DEFAULT_PROJECTS,
   DEFAULT_RESUMES,
 } from './default-data';
 import { academicRecords, certificates as defaultCertificates } from './certificates-data';
+import { getPublicRepositoryUrl, getRepositoryAudit } from './repository-audit';
 
 let dbUnavailableUntil = 0;
 
@@ -94,6 +96,27 @@ export async function getProjectsData() {
   }
 }
 
+/** Public routes use an allowlist so private/unlisted GitHub URLs from defaults
+ * or MongoDB overrides never reach browser-rendered project payloads. Admin APIs
+ * continue using getProjectsData and retain their existing editing behavior. */
+export async function getPublicProjectsData() {
+  const projects = await getProjectsData();
+  return projects.map((project) => {
+    const publicRepository = getPublicRepositoryUrl(project.id);
+    const audit = getRepositoryAudit(project.id);
+    const allowed = publicRepository.toLowerCase();
+    const scrub = (value) => typeof value === 'string' ? value
+      .replace(/https?:\/\/github\.com\/Hayat-array\/[A-Za-z0-9._-]+(?:\.git)?/gi, (url) => url.replace(/\.git$/i, '').toLowerCase() === allowed ? publicRepository : '')
+      .replace(/git@github\.com:Hayat-array\/[A-Za-z0-9._-]+(?:\.git)?/gi, (url) => url.toLowerCase().replace(/^git@github\.com:/, 'https://github.com/').replace(/\.git$/i, '') === allowed ? publicRepository : '')
+      : Array.isArray(value) ? value.map(scrub)
+      : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, scrub(item)]))
+      : value;
+    const safe = scrub({ ...project, title: audit.publicTitle || project.title, githubUrl: publicRepository });
+    if (typeof safe.githubUrl !== 'string') safe.githubUrl = publicRepository;
+    return safe;
+  });
+}
+
 export async function getResumesData() {
   try {
     const db = await getPortfolioDb(1500);
@@ -145,6 +168,7 @@ export async function getSiteContentData() {
     hero: DEFAULT_HERO,
     about: DEFAULT_ABOUT,
     contact: DEFAULT_CONTACT,
+    privacy: DEFAULT_PRIVACY,
     skills: null, // null means use built-in skillsList unless overridden
   };
   try {

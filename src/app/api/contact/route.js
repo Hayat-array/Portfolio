@@ -4,12 +4,13 @@ import { cookies } from 'next/headers';
 import { z } from 'zod';
 
 import clientPromise from '@/lib/mongodb';
+import { encryptChatText } from '@/lib/chat-crypto';
 import { sendAdminNewMessageNotification } from '@/lib/mailer';
 
 const contactFormSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email().transform((value) => value.trim().toLowerCase()),
-  message: z.string().min(10),
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(200).transform((value) => value.toLowerCase()),
+  message: z.string().trim().min(10).max(4000),
 });
 
 export async function POST(request) {
@@ -42,9 +43,11 @@ export async function POST(request) {
     const client = await clientPromise;
     const db = client.db('portfolio');
     const createdAt = new Date();
+    const encryptedMessage = encryptChatText(parsed.data.message);
 
     await db.collection('contacts').insertOne({
       ...parsed.data,
+      message: encryptedMessage,
       threadId,
       isRead: false,
       replied: false,
@@ -56,7 +59,7 @@ export async function POST(request) {
       threadId,
       name: parsed.data.name,
       email: parsed.data.email,
-      message: parsed.data.message,
+      message: encryptedMessage,
       sender: 'user',
       createdAt,
       isReadByAdmin: false,

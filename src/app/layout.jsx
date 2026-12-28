@@ -2,13 +2,44 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
+import { ScrollUtilities } from '@/components/ScrollUtilities';
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://codewithhsquare.vercel.app';
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Hayat Ali',
+  url: siteUrl,
+  jobTitle: 'AI/ML & Software Engineer',
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'JECRC Foundation, Jaipur',
+  },
+  sameAs: [
+    'https://github.com/Hayat-array',
+    'https://www.linkedin.com/in/hayat-ali-887aab294',
+    'https://leetcode.com/u/Hayat-Ali/',
+  ],
+};
 
 export const metadata = {
-  title: 'Personal Portfolio | A Showcase of Skills and Projects',
-  description:
-    'Welcome to my personal portfolio. Explore my projects, skills, and get in touch.',
-    icons: {
-    icon: '/favico.png', 
+  title: 'Hayat Ali | AI, Machine Learning & Software Engineering',
+  description: 'Hayat Ali builds practical AI and full-stack applications, combining machine learning, data science and software engineering.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://codewithhsquare.vercel.app'),
+  openGraph: {
+    title: 'Hayat Ali | AI, Machine Learning & Software Engineering',
+    description: 'Practical AI, data science and full-stack software projects by Hayat Ali.',
+    type: 'website',
+    siteName: 'Hayat Ali Portfolio',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Hayat Ali | AI & Software Engineering',
+    description: 'Practical AI, data science and full-stack software projects by Hayat Ali.',
+  },
+  icons: {
+    icon: '/favico.png',
   }
 };
 
@@ -28,10 +59,15 @@ export default function RootLayout({
       <body className={cn('font-body antialiased')} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem
+          defaultTheme="system"
+          enableSystem={true}
           disableTransitionOnChange
         >
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }}
+          />
+          <ScrollUtilities />
           {children}
           <Toaster />
         </ThemeProvider>

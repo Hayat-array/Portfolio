@@ -3,6 +3,19 @@ import { Binary } from 'mongodb';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { getPortfolioDb } from '@/lib/portfolio-data';
 
+const ALLOWED_MIME_TYPES = new Set([
+  'image/png',
+  'image/jpeg',
+  'image/webp',
+  'image/gif',
+  'application/pdf',
+  'text/plain',
+  'text/csv',
+  'application/json',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+]);
+
 const MAX_FILE_SIZE = 12 * 1024 * 1024; // 12 MB (safely below MongoDB 16MB BSON limit)
 
 export async function POST(request) {
@@ -36,13 +49,21 @@ export async function POST(request) {
         );
       }
 
+      const normalizedMime = String(file.type || 'application/octet-stream').split(';')[0].trim().toLowerCase();
+      if (!ALLOWED_MIME_TYPES.has(normalizedMime)) {
+        return NextResponse.json(
+          { error: `Unsupported file type "${normalizedMime}".` },
+          { status: 400 }
+        );
+      }
+
       const arrayBuffer = await file.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
 
       const doc = {
-        name: file.name || 'upload',
-        originalName: file.name || 'upload',
-        mimeType: file.type || 'application/octet-stream',
+        name: String(file.name || 'upload').replace(/["\r\n\\\/]/g, '_'),
+        originalName: String(file.name || 'upload').replace(/["\r\n\\\/]/g, '_'),
+        mimeType: normalizedMime,
         size: file.size || buffer.length,
         category,
         data: new Binary(buffer),

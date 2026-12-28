@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
+import { decryptChatText, encryptChatText } from '@/lib/chat-crypto';
 import clientPromise from '@/lib/mongodb';
 import { sendAdminReplyToUserEmail } from '@/lib/mailer';
 
@@ -52,7 +53,7 @@ export async function POST(request) {
         threadId,
         name: toName,
         email: toEmail,
-        message,
+        message: encryptChatText(message),
         sender: 'admin',
         isReadByAdmin: true,
         isReadByUser: false,
@@ -75,10 +76,10 @@ export async function POST(request) {
 
     let emailResult = { success: false, skipped: true };
     if (shouldSendEmail) {
-      const origin = request.headers.get('origin') || '';
+      const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://codewithhsquare.vercel.app').replace(/\/$/, '');
       const threadHistory = historyDocs.map((m) => ({
         sender: m.sender,
-        message: m.message,
+        message: decryptChatText(m.message),
         createdAt: m.createdAt ? new Date(m.createdAt).toISOString() : null,
       }));
       try {
@@ -87,7 +88,7 @@ export async function POST(request) {
           toName,
           replyMessage: message,
           threadHistory,
-          siteUrl: origin,
+          siteUrl,
         });
       } catch (mailError) {
         console.error('Failed to send reply email:', mailError);
@@ -107,7 +108,7 @@ export async function POST(request) {
     if (shouldSendEmail && !emailResult.success && toEmail) {
       const contextLines = historyDocs
         .slice(-6)
-        .map((m) => `${m.sender === 'admin' ? 'Hayat Ali' : toName}: ${m.message}`)
+        .map((m) => `${m.sender === 'admin' ? 'Hayat Ali' : toName}: ${decryptChatText(m.message)}`)
         .join('\n');
       const subject = encodeURIComponent(`Re: Your message on Hayat Ali's Portfolio`);
       const mailBody = encodeURIComponent(

@@ -12,7 +12,7 @@ export default async function AdminMessagesPage() {
     redirect('/admin/login');
   }
 
-  const threads = await getAdminChatThreads();
+  const { threads, error } = await getAdminChatThreads({ includeError: true });
 
-  return <AdminMessagesClient initialThreads={threads} />;
+  return <AdminMessagesClient initialThreads={threads} dbError={error} />;
 }

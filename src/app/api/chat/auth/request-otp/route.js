@@ -6,9 +6,10 @@ import { requestChatAuthOtp } from '@/lib/chat-user-auth';
 export const runtime = 'nodejs';
 
 const requestSchema = z.object({
-  mode: z.enum(['login', 'signup']),
+  mode: z.enum(['login', 'signup', 'forgot']),
   name: z.string().trim().max(80).optional().default(''),
-  email: z.string().email().transform((value) => value.trim().toLowerCase()),
+  email: z.string().email().max(200).transform((value) => value.trim().toLowerCase()),
+  password: z.string().max(128).optional().default(''),
 });
 
 export async function POST(request) {

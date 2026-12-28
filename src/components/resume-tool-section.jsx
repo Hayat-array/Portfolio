@@ -60,7 +60,7 @@ export function ResumeToolSection({ certificates: certificatesProp }) {
     url?.startsWith('/api/files/') ? `${url}?download=1` : url;
 
   return (
-    <Section id="resume-tool" className="py-16 fade-in-up">
+    <Section id="certificates" className="py-16 fade-in-up">
       <div className="mb-10 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 text-xs font-semibold tracking-wide rounded-full border border-primary/20 bg-primary/10 text-primary">
           <Sparkles className="w-3.5 h-3.5" />

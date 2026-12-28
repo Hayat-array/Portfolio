@@ -26,7 +26,7 @@ export async function PUT(request) {
     const body = await request.json();
     const { section, data } = body || {};
 
-    if (!section || !['hero', 'about', 'contact', 'skills'].includes(section)) {
+    if (!section || !['hero', 'about', 'contact', 'skills', 'privacy'].includes(section)) {
       return NextResponse.json({ error: 'Invalid section' }, { status: 400 });
     }
 

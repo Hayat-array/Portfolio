@@ -12,8 +12,8 @@ if (!uri) {
 
 const options = {
   // MongoDB Atlas requires specific settings for serverless
-  // Keep local startup snappy when Atlas/DNS is blocked on this network.
-  serverSelectionTimeoutMS: 4000,
+  // Keep local startup snappy while giving DNS/Atlas a fair window.
+  serverSelectionTimeoutMS: 6000,
   socketTimeoutMS: 10000,
   maxPoolSize: process.env.NODE_ENV === 'production' ? 1 : 10,
   minPoolSize: 0,
@@ -92,11 +92,12 @@ function createClientPromise() {
   }
 
   if (process.env.NODE_ENV === 'development') {
-    // In development mode, use a global variable to preserve the connection
+    // In development mode, use a global variable to preserve healthy connections,
+    // but clear it on failure so transient network/DNS blips can recover.
     if (!global._mongoClientPromise) {
-      global._mongoClientPromise = connectWithOptionalFallback(uri).catch(err => {
-        // Suppress loud error in dev, page.jsx handles the fallback
-        console.warn('⚠️ MongoDB connection issue (switching to static data):', err.message);
+      global._mongoClientPromise = connectWithOptionalFallback(uri).catch((err) => {
+        global._mongoClientPromise = null;
+        console.warn('⚠️ MongoDB connection issue (will retry on next request):', err.message);
         throw err;
       });
     }
@@ -107,26 +108,28 @@ function createClientPromise() {
   return connectWithOptionalFallback(uri);
 }
 
+function getLazyPromise() {
+  if (!connectionPromise) {
+    connectionPromise = createClientPromise().catch((err) => {
+      // Never cache a rejected promise forever; allow subsequent requests to retry.
+      connectionPromise = null;
+      throw err;
+    });
+  }
+  return connectionPromise;
+}
+
 const lazyClientPromise = {
   then(onFulfilled, onRejected) {
-    if (!connectionPromise) {
-      connectionPromise = createClientPromise();
-    }
-    return connectionPromise.then(onFulfilled, onRejected);
+    return getLazyPromise().then(onFulfilled, onRejected);
   },
   catch(onRejected) {
-    if (!connectionPromise) {
-      connectionPromise = createClientPromise();
-    }
-    return connectionPromise.catch(onRejected);
+    return getLazyPromise().catch(onRejected);
   },
   finally(onFinally) {
-    if (!connectionPromise) {
-      connectionPromise = createClientPromise();
-    }
-    return connectionPromise.finally(onFinally);
+    return getLazyPromise().finally(onFinally);
   },
-}
+};
 
 clientPromise = lazyClientPromise;
 

@@ -1,17 +1,141 @@
 'use client';
 
 import { useState } from 'react';
-import { Settings2, Save, Loader2, Plus, Trash2, Globe, Link2 } from 'lucide-react';
+import { Settings2, Save, Loader2, Plus, Trash2, Globe, Link2, ShieldCheck, Eye, EyeOff, Search } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
+import { DEFAULT_PRIVACY } from '@/lib/default-data';
 import { FileUploadField } from './FileUploadField';
 
-export function SiteContentManager({ initialSiteContent, initialSkills = [], onNotify }) {
+const PRIVACY_FIELDS = [
+  ['showEmail', 'Public Email Address', 'Show email in Hero, Contact & Footer'],
+  ['showPhone', 'Public Phone Number', 'Show phone number in Footer'],
+  ['showLocation', 'Location', 'Show Makrana, Rajasthan in Portrait & Footer'],
+  ['showSocials', 'Social Links', 'Show GitHub, LinkedIn, Instagram & social links'],
+  ['showResume', 'Resume Links', 'Show Resume button & section links'],
+  ['showAcademic', 'Academic Journey & CGPA', 'Show Academic Results section'],
+  ['showCertificates', 'Certificates', 'Show Certificates & Awards section'],
+  ['showGithub', 'GitHub Activity', 'Show Recent GitHub Repositories section'],
+  ['showLeetcode', 'LeetCode Stats & Badges', 'Show LeetCode section'],
+  ['showBlogs', 'Blog Posts', 'Show Latest Blogs section'],
+  ['showChat', 'Private Chat Link', 'Show /chat link in Contact section'],
+  ['showSupport', 'Support / Coffee Button', 'Show Sponsor a 2 AM Commit CTA in Footer'],
+];
+
+const SECTION_KEYS = [
+  ['achievements', 'Achievement Strip (CGPA / Graduation / Award / Internship)'],
+  ['projects', 'Projects Showcase Section'],
+  ['github', 'Recent GitHub Repositories'],
+  ['leetcode', 'LeetCode Stats & Badges'],
+  ['experience', 'Experience & Recognition Timeline'],
+  ['skills', 'Technical Skills Section'],
+  ['about', 'About Me Section'],
+  ['studies', 'Academic Results / Journey Section'],
+  ['certificates', 'Certificates & Awards Section'],
+  ['aboutProjects', 'Behind the Code Section'],
+  ['blogs', 'Latest Blogs Section'],
+  ['contact', 'Contact Form Section'],
+];
+
+const BUTTON_KEYS = [
+  ['heroViewProjects', 'Hero: View Projects button'],
+  ['heroResume', 'Hero: Resume button'],
+  ['heroContact', 'Hero: Contact link'],
+  ['footerSupport', 'Footer: Sponsor a 2 AM Commit button'],
+  ['contactChat', 'Contact: Open Private Chat link'],
+];
+
+const GRANULAR_TABS = [
+  ['studies', 'Marksheets'],
+  ['certificates', 'Certificates'],
+  ['projects', 'Projects'],
+  ['blogs', 'Blogs'],
+  ['sections', 'Sections'],
+  ['buttons', 'Buttons'],
+];
+
+export function SiteContentManager({
+  initialSiteContent,
+  initialSkills = [],
+  projects = [],
+  studies = [],
+  certificates = [],
+  blogs = [],
+  onNotify,
+}) {
   const [hero, setHero] = useState(initialSiteContent?.hero || {});
   const [about, setAbout] = useState(initialSiteContent?.about || {});
   const [contact, setContact] = useState(initialSiteContent?.contact || {});
+  const [privacy, setPrivacy] = useState({
+    ...DEFAULT_PRIVACY,
+    ...(initialSiteContent?.privacy || {}),
+    hiddenSections: Array.isArray(initialSiteContent?.privacy?.hiddenSections) ? initialSiteContent.privacy.hiddenSections : [],
+    hiddenStudies: Array.isArray(initialSiteContent?.privacy?.hiddenStudies) ? initialSiteContent.privacy.hiddenStudies : [],
+    hiddenCertificates: Array.isArray(initialSiteContent?.privacy?.hiddenCertificates) ? initialSiteContent.privacy.hiddenCertificates : [],
+    hiddenProjects: Array.isArray(initialSiteContent?.privacy?.hiddenProjects) ? initialSiteContent.privacy.hiddenProjects : [],
+    hiddenBlogs: Array.isArray(initialSiteContent?.privacy?.hiddenBlogs) ? initialSiteContent.privacy.hiddenBlogs : [],
+    hiddenButtons: Array.isArray(initialSiteContent?.privacy?.hiddenButtons) ? initialSiteContent.privacy.hiddenButtons : [],
+  });
+  const [granularTab, setGranularTab] = useState('studies');
+  const [granularSearch, setGranularSearch] = useState('');
+
+  function toggleHiddenItem(listKey, itemId) {
+    setPrivacy((prev) => {
+      const current = Array.isArray(prev[listKey]) ? prev[listKey] : [];
+      const exists = current.includes(itemId);
+      return {
+        ...prev,
+        [listKey]: exists ? current.filter((id) => id !== itemId) : [...current, itemId],
+      };
+    });
+  }
+
+  function getGranularItems() {
+    if (granularTab === 'studies') {
+      return {
+        listKey: 'hiddenStudies',
+        items: studies.map((s) => ({ id: s.id || s._id || s.title, label: s.title, meta: s.institution || s.grade || 'Academic' })),
+      };
+    }
+    if (granularTab === 'certificates') {
+      return {
+        listKey: 'hiddenCertificates',
+        items: certificates.map((c) => ({ id: c.id || c._id || c.title, label: c.title, meta: c.issuer || c.category || 'Certificate' })),
+      };
+    }
+    if (granularTab === 'projects') {
+      return {
+        listKey: 'hiddenProjects',
+        items: projects.map((p) => ({ id: p.id || p._id || p.title, label: p.title, meta: p.category || 'Project' })),
+      };
+    }
+    if (granularTab === 'blogs') {
+      return {
+        listKey: 'hiddenBlogs',
+        items: blogs.map((b) => ({ id: b.id || b.slug || b.title, label: b.title, meta: b.category || 'Blog' })),
+      };
+    }
+    if (granularTab === 'sections') {
+      return {
+        listKey: 'hiddenSections',
+        items: SECTION_KEYS.map(([id, label]) => ({ id, label, meta: 'Homepage section' })),
+      };
+    }
+    return {
+      listKey: 'hiddenButtons',
+      items: BUTTON_KEYS.map(([id, label]) => ({ id, label, meta: 'UI button / link' })),
+    };
+  }
+
+  const activeGranular = getGranularItems();
+  const hiddenSet = new Set(Array.isArray(privacy[activeGranular.listKey]) ? privacy[activeGranular.listKey] : []);
+  const q = granularSearch.trim().toLowerCase();
+  const filteredGranularItems = q
+    ? activeGranular.items.filter((item) => `${item.label} ${item.meta}`.toLowerCase().includes(q))
+    : activeGranular.items;
   const [skills, setSkills] = useState(
     initialSiteContent?.skills?.items || initialSkills || []
   );
@@ -86,7 +210,7 @@ export function SiteContentManager({ initialSiteContent, initialSkills = [], onN
           <CardTitle className="flex items-center gap-2">
             <Settings2 className="h-5 w-5 text-primary" /> Hero Section
           </CardTitle>
-          <CardDescription>Customize your name, rotating roles, tagline, profile photo, and CTA buttons.</CardDescription>
+          <CardDescription>Customize your name, rotating roles, tagline, expected graduation, profile photo, and CTA buttons.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -109,6 +233,16 @@ export function SiteContentManager({ initialSiteContent, initialSkills = [], onN
                 }
               />
             </div>
+          </div>
+          <div className="max-w-xs space-y-1.5">
+            <label className="text-sm font-medium">Expected Graduation Year</label>
+            <Input
+              inputMode="numeric"
+              maxLength={4}
+              value={hero.expectedGraduation || ''}
+              onChange={(e) => setHero({ ...hero, expectedGraduation: e.target.value.replace(/\D/g, '').slice(0, 4) })}
+              placeholder="2027"
+            />
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-medium">Hero Tagline</label>
@@ -360,6 +494,151 @@ export function SiteContentManager({ initialSiteContent, initialSkills = [], onN
           <Button onClick={() => saveSection('contact', contact)} disabled={savingSection === 'contact'}>
             {savingSection === 'contact' ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
             Save Contact & Footer
+          </Button>
+        </CardContent>
+      </Card>
+
+      {/* Privacy & Visibility Controls */}
+      <Card className="border-primary/25">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <ShieldCheck className="h-5 w-5 text-primary" /> Privacy & Visibility Controls
+          </CardTitle>
+          <CardDescription>
+            Turn off any switch to hide that personal information server-side from the public portfolio immediately.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {PRIVACY_FIELDS.map(([key, label, desc]) => (
+              <div
+                key={key}
+                className="flex items-center justify-between gap-4 rounded-xl border border-border bg-muted/25 px-4 py-3"
+              >
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-foreground">{label}</p>
+                  <p className="text-xs text-muted-foreground">{desc}</p>
+                </div>
+                <Switch
+                  checked={privacy[key] !== false}
+                  onCheckedChange={(checked) => setPrivacy((prev) => ({ ...prev, [key]: checked }))}
+                  aria-label={label}
+                />
+              </div>
+            ))}
+          </div>
+          <Button onClick={() => saveSection('privacy', privacy)} disabled={savingSection === 'privacy'}>
+            {savingSection === 'privacy' ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
+            Save Privacy Settings
+          </Button>
+        </CardContent>
+      </Card>
+
+      {/* Granular Item, Section & Button Visibility Manager */}
+      <Card className="border-primary/25">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <EyeOff className="h-5 w-5 text-primary" /> Hide Specific Items, Sections & Buttons
+          </CardTitle>
+          <CardDescription>
+            Manually hide or show any individual marksheet (e.g. 10th Grade), certificate, project, blog, section, or button with one click. Click Save after changes.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex flex-wrap gap-2">
+            {GRANULAR_TABS.map(([tabKey, label]) => {
+              const listKey =
+                tabKey === 'studies'
+                  ? 'hiddenStudies'
+                  : tabKey === 'certificates'
+                    ? 'hiddenCertificates'
+                    : tabKey === 'projects'
+                      ? 'hiddenProjects'
+                      : tabKey === 'blogs'
+                        ? 'hiddenBlogs'
+                        : tabKey === 'sections'
+                          ? 'hiddenSections'
+                          : 'hiddenButtons';
+              const hiddenCount = (privacy[listKey] || []).length;
+              return (
+                <button
+                  key={tabKey}
+                  type="button"
+                  onClick={() => {
+                    setGranularTab(tabKey);
+                    setGranularSearch('');
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    granularTab === tabKey
+                      ? 'border-transparent bg-gradient-to-r from-[#6d28d9] via-[#8400ff] to-[#c026d3] text-white'
+                      : 'border-border bg-muted/30 text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <span>{label}</span>
+                  {hiddenCount > 0 && (
+                    <span className="rounded-full bg-black/25 px-1.5 py-0.5 text-[10px] font-semibold">
+                      {hiddenCount} hidden
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative max-w-sm">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              value={granularSearch}
+              onChange={(e) => setGranularSearch(e.target.value)}
+              placeholder={`Search ${granularTab}...`}
+              className="pl-9"
+            />
+          </div>
+
+          <div className="grid max-h-[420px] grid-cols-1 gap-2.5 overflow-y-auto pr-1 md:grid-cols-2">
+            {filteredGranularItems.map((item) => {
+              const isHidden = hiddenSet.has(item.id);
+              return (
+                <div
+                  key={item.id}
+                  className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${
+                    isHidden ? 'border-amber-500/35 bg-amber-500/5 opacity-80' : 'border-border bg-muted/20'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <p className={`truncate text-sm font-medium ${isHidden ? 'line-through text-muted-foreground' : 'text-foreground'}`}>
+                      {item.label}
+                    </p>
+                    <p className="truncate text-[11px] text-muted-foreground">{item.meta}</p>
+                  </div>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={isHidden ? 'outline' : 'secondary'}
+                    onClick={() => toggleHiddenItem(activeGranular.listKey, item.id)}
+                    className="shrink-0 gap-1.5 text-xs"
+                  >
+                    {isHidden ? (
+                      <>
+                        <Eye className="h-3.5 w-3.5 text-primary" /> Show
+                      </>
+                    ) : (
+                      <>
+                        <EyeOff className="h-3.5 w-3.5" /> Hide
+                      </>
+                    )}
+                  </Button>
+                </div>
+              );
+            })}
+            {filteredGranularItems.length === 0 && (
+              <p className="col-span-full py-6 text-center text-xs text-muted-foreground">No matching items.</p>
+            )}
+          </div>
+
+          <Button onClick={() => saveSection('privacy', privacy)} disabled={savingSection === 'privacy'}>
+            {savingSection === 'privacy' ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
+            Save Visibility Changes
           </Button>
         </CardContent>
       </Card>

@@ -1,97 +1,207 @@
-/* Remove @tailwind directives if not using Tailwind's build process, or ensure Tailwind CSS is set up to process this file */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-
+    color-scheme: light;
+    --background: 40 33% 97%;
+    --foreground: 252 30% 13%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-
+    --card-foreground: 252 30% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-
-    --primary: 262.1 83.3% 57.8%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-
-    --destructive: 0 84.2% 60.2%;
+    --popover-foreground: 252 30% 13%;
+    --primary: 271 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 100% 97%;
+    --secondary-foreground: 262 35% 18%;
+    --muted: 265 28% 95%;
+    --muted-foreground: 252 14% 38%;
+    --accent: 282 100% 96%;
+    --accent-foreground: 276 88% 42%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 262.1 83.3% 57.8%;
-
-    --radius: 0.8rem;
+    --border: 262 22% 89%;
+    --input: 262 22% 89%;
+    --ring: 271 100% 50%;
+    --brand-violet: #8400ff;
+    --brand-magenta: #d400ff;
+    --brand-indigo: #5b21b6;
+    --radius: 0.9rem;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 262.1 83.3% 57.8%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
+    color-scheme: dark;
+    --background: 238 42% 8%;
+    --foreground: 262 100% 98%;
+    --card: 245 36% 12%;
+    --card-foreground: 262 100% 98%;
+    --popover: 245 36% 12%;
+    --popover-foreground: 262 100% 98%;
+    --primary: 278 96% 72%;
+    --primary-foreground: 255 48% 10%;
+    --secondary: 258 28% 18%;
+    --secondary-foreground: 262 100% 98%;
+    --muted: 258 28% 17%;
+    --muted-foreground: 255 24% 76%;
+    --accent: 270 32% 20%;
+    --accent-foreground: 286 100% 82%;
+    --destructive: 0 62% 40%;
     --destructive-foreground: 0 0% 98%;
-
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 262.1 83.3% 57.8%;
+    --border: 258 24% 25%;
+    --input: 258 24% 25%;
+    --ring: 282 96% 72%;
+    --brand-violet: #a855f7;
+    --brand-magenta: #e879f9;
+    --brand-indigo: #818cf8;
   }
-}
 
-@layer base {
   * {
     border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  .fade-in-up {
-    animation: fade-in-up 0.5s ease-out forwards;
+  .button-primary {
+    color: white;
+    background-image: linear-gradient(135deg, #6d28d9 0%, #8400ff 52%, #c026d3 100%);
+    box-shadow: 0 8px 20px -10px rgb(132 0 255 / 62%);
+    transition: filter 160ms ease, box-shadow 160ms ease, transform 160ms ease;
   }
 
+  .button-primary:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 12px 26px -10px rgb(212 0 255 / 50%);
+    transform: translateY(-1px);
+  }
+
+  .brand-gradient {
+    background-image: linear-gradient(135deg, #6d28d9 0%, #8400ff 50%, #d400ff 100%);
+  }
+
+  .brand-text-gradient {
+    background-image: linear-gradient(120deg, #6d28d9 0%, #8400ff 48%, #d400ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .brand-text-gradient {
+    background-image: linear-gradient(120deg, #a78bfa 0%, #c084fc 50%, #f0abfc 100%);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .rotate-y-12 {
+    transform: rotateY(12deg);
+  }
+
+  .-rotate-y-12 {
+    transform: rotateY(-12deg);
+  }
+
+  .rotate-x-2 {
+    transform: rotateX(2deg);
+  }
+
+  .rotate-x-4 {
+    transform: rotateX(4deg);
+  }
+
+  .animate-scan {
+    animation: scan 3s linear infinite;
+  }
+
+  /* Restrict the scanner treatment to the NeuroGuardAI case-study preview. */
+  .project-scan {
+    top: -50%;
+    animation: scan 3s linear infinite;
+  }
+
+  .hero-grid {
+    opacity: 0.34;
+    background-image: radial-gradient(rgb(70 94 133 / 20%) 0.7px, transparent 0.7px);
+    background-size: 18px 18px;
+    mask-image: radial-gradient(ellipse at 52% 7%, #000 0%, transparent 74%);
+  }
+
+  .dark .hero-grid {
+    opacity: 0.2;
+    background-image: radial-gradient(rgb(165 180 252 / 28%) 0.7px, transparent 0.7px);
+  }
+
+  .role-cursor {
+    height: 1.05em;
+    animation: cursor-blink 1s steps(2, start) infinite;
+  }
+
+  .fade-in-up {
+    animation: fade-in-up 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Legacy class remains for existing sections, styled with logo violet-magenta gradient. */
   .animated-gradient {
-    background-size: 200%;
-    background-image: linear-gradient(to right, #8b5cf6, #ec4899, #8b5cf6);
-    animation: bg-pan 3s linear infinite;
+    background-color: #8400ff;
+    background-image: linear-gradient(125deg, #5b21b6, #8400ff, #d400ff);
   }
 }
 
+[id^="case-study-"],
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
 .text-python {
-  background: linear-gradient(to right, #FFD43B, #306998);
+  background: linear-gradient(to right, #ffd43b, #306998);
+}
+
+@keyframes scan {
+  from { top: -50%; }
+  to { top: 100%; }
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .portrait-badge {
+    max-width: calc(100vw - 2.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

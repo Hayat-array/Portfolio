@@ -214,6 +214,10 @@ export function AdminDashboardClient({
             <SiteContentManager
               initialSiteContent={siteContent}
               initialSkills={defaultSkills}
+              projects={projects}
+              studies={studies}
+              certificates={certificates}
+              blogs={blogs}
               onNotify={notify}
             />
           </TabsContent>

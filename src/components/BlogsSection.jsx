@@ -27,19 +27,30 @@ export function BlogsSection({ blogs = [] }) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div
+        className={`grid grid-cols-1 gap-6 ${
+          displayed.length === 1
+            ? 'mx-auto max-w-xl'
+            : displayed.length === 2
+              ? 'mx-auto max-w-4xl md:grid-cols-2'
+              : 'md:grid-cols-2 lg:grid-cols-3'
+        }`}
+      >
         {displayed.map((blog) => (
           <Card
             key={blog.id || blog.slug}
-            className="overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl hover:shadow-primary/15 hover:-translate-y-1.5"
+            className="group overflow-hidden flex flex-col rounded-2xl border border-border transition-all duration-300 hover:border-[#8400ff]/45 hover:shadow-[0_18px_36px_-22px_rgba(132,0,255,0.38)] hover:-translate-y-1"
           >
             {blog.coverImage && (
-              <div className="aspect-video w-full overflow-hidden bg-muted">
-                <img
-                  src={blog.coverImage}
-                  alt={blog.title}
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
+              <div className="border-b border-border/70 bg-muted/40 p-3 dark:bg-[#080b14]/85">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/70 bg-slate-950 dark:border-white/10">
+                  <img
+                    src={blog.coverImage}
+                    alt={blog.title}
+                    loading="lazy"
+                    className="h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
               </div>
             )}
             <CardHeader className="pb-2">

@@ -19,7 +19,7 @@ export function StudiesSection({ studies }) {
     url?.startsWith('/api/files/') ? `${url}?download=1` : url;
 
   return (
-    <Section id="studies" className="fade-in-up py-16 bg-muted/20 border-t border-border/40">
+    <Section id="journey" className="fade-in-up py-16 bg-muted/20 border-t border-border/40">
       <div className="text-center mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 text-xs font-semibold tracking-wide rounded-full border border-primary/20 bg-primary/10 text-primary">
           <GraduationCap className="w-3.5 h-3.5" />

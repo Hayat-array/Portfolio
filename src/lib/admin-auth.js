@@ -1,7 +1,16 @@
+import { timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
 import clientPromise from './mongodb';
+import { hashPassword, isHashedPassword, verifyPassword } from './password-hash';
 
 export const ADMIN_COOKIE_NAME = 'portfolio_admin_session';
+
+function safeEqual(a, b) {
+  const bufA = Buffer.from(String(a || ''), 'utf8');
+  const bufB = Buffer.from(String(b || ''), 'utf8');
+  if (bufA.length === 0 || bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
+}
 
 function getSessionToken() {
   return process.env.ADMIN_SESSION_TOKEN || '';
@@ -12,12 +21,15 @@ export async function isValidAdminCredentials(username, password) {
   
   // Try to get password from DB first (if reset)
   let expectedPassword = process.env.ADMIN_PASSWORD || '';
+  let fromDb = false;
+  let dbRef = null;
   try {
     const client = await clientPromise;
-    const db = client.db('portfolio');
-    const dbSetting = await db.collection('admin_settings').findOne({ key: 'admin_password' });
+    dbRef = client.db('portfolio');
+    const dbSetting = await dbRef.collection('admin_settings').findOne({ key: 'admin_password' });
     if (dbSetting && dbSetting.value) {
       expectedPassword = dbSetting.value;
+      fromDb = true;
     }
   } catch (error) {
     console.error('Error fetching admin password from DB:', error);
@@ -27,7 +39,22 @@ export async function isValidAdminCredentials(username, password) {
     return false;
   }
 
-  return username === expectedUsername && password === expectedPassword;
+  const userOk = safeEqual(username, expectedUsername);
+  const passOk = verifyPassword(password, expectedPassword);
+
+  // Seamlessly migrate legacy plaintext DB password to salted scrypt hash on login
+  if (userOk && passOk && fromDb && dbRef && !isHashedPassword(expectedPassword)) {
+    try {
+      await dbRef.collection('admin_settings').updateOne(
+        { key: 'admin_password' },
+        { $set: { value: hashPassword(password), updatedAt: new Date() } }
+      );
+    } catch (error) {
+      console.error('Failed to migrate admin password to scrypt hash:', error);
+    }
+  }
+
+  return userOk && passOk;
 }
 
 export async function isAdminAuthenticated() {
@@ -39,7 +66,7 @@ export async function isAdminAuthenticated() {
     return false;
   }
 
-  return actualToken === expectedToken;
+  return safeEqual(actualToken, expectedToken);
 }
 
 export async function setAdminSession() {

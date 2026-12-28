@@ -2,6 +2,15 @@ import { NextResponse } from 'next/server';
 import { ObjectId } from 'mongodb';
 import { getPortfolioDb } from '@/lib/portfolio-data';
 
+const SAFE_INLINE_TYPES = new Set([
+  'image/png',
+  'image/jpeg',
+  'image/webp',
+  'image/gif',
+  'application/pdf',
+  'text/plain',
+]);
+
 export async function GET(request, { params }) {
   try {
     const { id } = await params;
@@ -23,14 +32,19 @@ export async function GET(request, { params }) {
 
     const url = new URL(request.url);
     const isDownload = url.searchParams.get('download') === '1';
-    const safeName = String(fileDoc.originalName || fileDoc.name || 'file').replace(/["\r\n]/g, '_');
+    const rawMime = String(fileDoc.mimeType || 'application/octet-stream').split(';')[0].trim().toLowerCase();
+    const isSafeInline = SAFE_INLINE_TYPES.has(rawMime);
+    const contentType = isSafeInline ? rawMime : 'application/octet-stream';
+    const disposition = isDownload || !isSafeInline ? 'attachment' : 'inline';
+    const safeName = String(fileDoc.originalName || fileDoc.name || 'file').replace(/["\r\n\\\/]/g, '_');
 
     return new NextResponse(buffer, {
       status: 200,
       headers: {
-        'Content-Type': fileDoc.mimeType || 'application/octet-stream',
+        'Content-Type': contentType,
         'Content-Length': String(buffer.length),
-        'Content-Disposition': `${isDownload ? 'attachment' : 'inline'}; filename="${safeName}"`,
+        'Content-Disposition': `${disposition}; filename="${safeName}"`,
+        'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'public, max-age=31536000, immutable',
       },
     });

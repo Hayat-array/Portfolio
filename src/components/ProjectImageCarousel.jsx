@@ -10,19 +10,17 @@ export function ProjectImageCarousel({ images, image, title, aiHint }) {
     const [isTransitioning, setIsTransitioning] = useState(false);
 
     useEffect(() => {
-        // Only set up rotation if there are multiple images
-        console.log('Carousel Effect:', { length: imageArray.length, images: imageArray });
-        if (imageArray.length <= 1) return;
+        if (imageArray.length <= 1) return undefined;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
         const interval = setInterval(() => {
             setIsTransitioning(true);
 
-            // Wait for fade out, then change image
             setTimeout(() => {
                 setCurrentIndex((prevIndex) => (prevIndex + 1) % imageArray.length);
                 setIsTransitioning(false);
-            }, 300); // 300ms fade out duration
-        }, 5000); // 5 second interval
+            }, 300);
+        }, 5000);
 
         return () => clearInterval(interval);
     }, [imageArray.length]);
@@ -34,10 +32,11 @@ export function ProjectImageCarousel({ images, image, title, aiHint }) {
                 alt={title}
                 width={600}
                 height={400}
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                 className={`w-full h-auto object-cover aspect-video transition-opacity duration-300 ${isTransitioning ? 'opacity-0' : 'opacity-100'
                     }`}
                 data-ai-hint={aiHint}
-                priority={currentIndex === 0}
+                loading="lazy"
             />
 
             {/* Indicator dots for multiple images */}
