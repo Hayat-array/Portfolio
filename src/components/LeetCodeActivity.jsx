@@ -141,28 +141,28 @@ export function LeetCodeActivity({ profileUrl = 'https://leetcode.com/u/Hayat-Al
           </Link>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid min-w-0 gap-4 lg:grid-cols-[1.2fr_0.8fr]">
             {/* Stats + Heatmap */}
-            <div className="flex flex-col rounded-2xl border border-border bg-card p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4">
-                <div className="flex items-center gap-2">
-                  <Code2 className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-semibold text-foreground">{data.username}</span>
+            <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-3.5 sm:gap-3 sm:pb-4">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Code2 className="h-4 w-4 shrink-0 text-primary" />
+                  <span className="truncate text-sm font-semibold text-foreground">{data.username}</span>
                   {data.streak > 0 && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
                       <Flame className="h-3 w-3" /> {data.streak}d streak
                     </span>
                   )}
                 </div>
                 {data.ranking && (
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="shrink-0 font-mono text-[11px] text-muted-foreground sm:text-xs">
                     Rank <span className="font-semibold text-foreground">#{data.ranking.toLocaleString('en-US')}</span>
                   </span>
                 )}
               </div>
 
-              <div className="mt-5 grid items-center gap-6 sm:grid-cols-[120px_1fr]">
-                <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
+              <div className="mt-5 grid min-w-0 items-center gap-5 sm:grid-cols-[120px_1fr] sm:gap-6">
+                <div className="relative mx-auto flex h-24 w-24 shrink-0 items-center justify-center">
                   <svg className="h-24 w-24 -rotate-90" viewBox="0 0 96 96">
                     <circle
                       cx="48"
@@ -205,12 +205,12 @@ export function LeetCodeActivity({ profileUrl = 'https://leetcode.com/u/Hayat-Al
               </div>
 
               {hasCalendar ? (
-                <div className="mt-6 border-t border-border/70 pt-4">
-                  <div className="mb-2 flex items-center justify-between text-[10px] text-muted-foreground">
-                    <span className="font-semibold uppercase tracking-[0.12em]">Submission heatmap (last 52 weeks)</span>
+                <div className="mt-6 min-w-0 border-t border-border/70 pt-4">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-1 text-[10px] text-muted-foreground">
+                    <span className="font-semibold uppercase tracking-[0.12em]">Submission heatmap (52w)</span>
                     <span>{data.totalActiveDays} active days</span>
                   </div>
-                  <div className="overflow-x-auto pb-1">
+                  <div className="w-full overflow-x-auto pb-1">
                     <div className="inline-flex gap-[3px]">
                       {weeks.map((week, wIdx) => (
                         <div key={wIdx} className="flex flex-col gap-[3px]">
@@ -237,11 +237,11 @@ export function LeetCodeActivity({ profileUrl = 'https://leetcode.com/u/Hayat-Al
             </div>
 
             {/* Badges */}
-            <div className="flex flex-col rounded-2xl border border-border bg-card p-5 sm:p-6">
-              <div className="flex items-center gap-2 border-b border-border/70 pb-4">
-                <Award className="h-4 w-4 text-primary" />
+            <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card p-4 sm:p-6">
+              <div className="flex items-center gap-2 border-b border-border/70 pb-3.5 sm:pb-4">
+                <Award className="h-4 w-4 shrink-0 text-primary" />
                 <span className="text-sm font-semibold text-foreground">Badges & Medals</span>
-                <span className="ml-auto rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                <span className="ml-auto shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
                   {(data.badges || []).length}
                 </span>
               </div>
@@ -251,18 +251,18 @@ export function LeetCodeActivity({ profileUrl = 'https://leetcode.com/u/Hayat-Al
                   {annualBadges.length > 0 && (
                     <div>
                       <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Annual & Streak Medals</p>
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5">
                         {annualBadges.slice(0, 6).map((badge) => (
-                          <div key={badge.id} className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-background/70 p-2.5">
+                          <div key={badge.id} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-border/70 bg-background/70 p-2.5">
                             {badge.icon ? (
-                              <img src={badge.icon} alt={badge.name} loading="lazy" className="h-10 w-10 shrink-0 object-contain" />
+                              <img src={badge.icon} alt={badge.name} loading="lazy" className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10" />
                             ) : (
-                              <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-xs font-bold text-white shadow-sm ${badge.accent || 'from-violet-500 to-fuchsia-500'}`}>
+                              <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-xs font-bold text-white shadow-sm sm:h-10 sm:w-10 ${badge.accent || 'from-violet-500 to-fuchsia-500'}`}>
                                 {badge.short || 'LC'}
                               </span>
                             )}
-                            <div className="min-w-0">
-                              <p className="truncate text-[11px] font-semibold text-foreground">{badge.name}</p>
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-[11px] font-semibold text-foreground sm:text-xs">{badge.name}</p>
                               {badge.date && <p className="mt-0.5 text-[10px] text-muted-foreground">{badge.date}</p>}
                             </div>
                           </div>
@@ -274,18 +274,18 @@ export function LeetCodeActivity({ profileUrl = 'https://leetcode.com/u/Hayat-Al
                   {otherBadges.length > 0 && (
                     <div>
                       <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Daily & Other Medals</p>
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5">
                         {otherBadges.slice(0, 6).map((badge) => (
-                          <div key={badge.id} className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-background/70 p-2.5">
+                          <div key={badge.id} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-border/70 bg-background/70 p-2.5">
                             {badge.icon ? (
-                              <img src={badge.icon} alt={badge.name} loading="lazy" className="h-10 w-10 shrink-0 object-contain" />
+                              <img src={badge.icon} alt={badge.name} loading="lazy" className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10" />
                             ) : (
-                              <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-[10px] font-bold text-white shadow-sm ${badge.accent || 'from-amber-400 to-orange-500'}`}>
+                              <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-[10px] font-bold text-white shadow-sm sm:h-10 sm:w-10 ${badge.accent || 'from-amber-400 to-orange-500'}`}>
                                 {badge.short || 'LC'}
                               </span>
                             )}
-                            <div className="min-w-0">
-                              <p className="truncate text-[11px] font-semibold text-foreground">{badge.name}</p>
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-[11px] font-semibold text-foreground sm:text-xs">{badge.name}</p>
                               {badge.date && <p className="mt-0.5 text-[10px] text-muted-foreground">{badge.date}</p>}
                             </div>
                           </div>
